@@ -114,9 +114,10 @@ export const translations = {
       aiPlaceholder: 'Ask AI: e.g. When is electricity bill due?',
       aiThinking: 'Checking your family vault...',
       aiChips: [
+        'How to activate WhatsApp alerts?',
+        'How to scan and save a bill?',
         'When is electricity bill due?',
         'Find car insurance policy',
-        'Show RO service date',
       ],
       recentActivity: 'Recent Activity',
       noRecordsMatch: 'No records match your search or filter.',
@@ -327,9 +328,10 @@ export const translations = {
       aiPlaceholder: 'AI से पूछें: जैसे बिजली का बिल कब तक भरना है?',
       aiThinking: 'आपके परिवार वॉल्ट की जाँच हो रही है...',
       aiChips: [
+        'WhatsApp अलर्ट कैसे चालू करें?',
+        'नया बिल कैसे स्कैन करें?',
         'बिजली बिल की अंतिम तिथि क्या है?',
         'कार बीमा पॉलिसी दिखाओ',
-        'RO सर्विस की तारीख बताओ',
       ],
       recentActivity: 'हाल की गतिविधि',
       noRecordsMatch: 'आपकी खोज या फ़िल्टर से कोई रिकॉर्ड मेल नहीं खाता।',

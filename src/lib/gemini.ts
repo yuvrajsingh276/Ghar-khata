@@ -47,6 +47,43 @@ function fallbackAnswerQuery(
   lang: Language
 ): string {
   const q = query.toLowerCase();
+
+  if (
+    q.includes('whatsapp') ||
+    q.includes('twilio') ||
+    q.includes('alert') ||
+    q.includes('reminder') ||
+    q.includes('activate') ||
+    q.includes('व्हाट्सएप') ||
+    q.includes('अलर्ट') ||
+    q.includes('रिमाइंडर')
+  ) {
+    return lang === 'hi'
+      ? 'WhatsApp अलर्ट चालू करने के लिए: 1) "join twilio-trial" कॉपी करें (या "Open WhatsApp" बटन दबाएं) और WhatsApp पर +1 737 250 8034 पर एक बार भेजें। 2) Onboarding या Settings में अपना 10-अंकों का WhatsApp नंबर सेव करें और "Send Test WhatsApp Alert" पर क्लिक करके तुरंत टेस्ट करें!'
+      : 'To activate WhatsApp alerts: 1) Copy "join twilio-trial" (or click "Open WhatsApp") and send it once to +1 737 250 8034 on WhatsApp. 2) Save your 10-digit WhatsApp number in Onboarding or Settings, then click "Send Test WhatsApp Alert" to test instant delivery!';
+  }
+
+  if (
+    q.includes('how') ||
+    q.includes('help') ||
+    q.includes('use') ||
+    q.includes('scan') ||
+    q.includes('expense') ||
+    q.includes('daily') ||
+    q.includes('share') ||
+    q.includes('qr') ||
+    q.includes('vault') ||
+    q.includes('कैसे') ||
+    q.includes('मदद') ||
+    q.includes('स्कैन') ||
+    q.includes('खर्च') ||
+    q.includes('शेयर')
+  ) {
+    return lang === 'hi'
+      ? 'घरखाता का उपयोग बहुत आसान है: 1) "+ Scan New Bill (AI)" से कोई भी बिल, वारंटी या रसीद अपलोड करें—AI खुद सारी जानकारी निकाल लेता है। 2) रेस्टोरेंट/किराना खर्च अलग से "Daily Expenses" में और जरूरी दस्तावेज़ "All Records" में दिखते हैं। 3) "Share Family Link" से QR या लिंक परिवार के साथ साझा करें।'
+      : 'Using GharKhata is simple: 1) Upload any bill, warranty, policy, or receipt via "+ Scan New Bill (AI)" and AI extracts all details automatically. 2) Everyday receipts go to "Daily Expenses" while important docs stay in "All Records". 3) Share access anytime via "Share Family Link" QR or magic link.';
+  }
+
   const findByKeyword = (keywords: string[]) =>
     records.find((r) =>
       keywords.some(

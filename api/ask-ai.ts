@@ -44,9 +44,12 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
         ? 'Respond concisely in clear, elder-friendly Hindi (Devanagari script) using ₹ for amounts.'
         : 'Respond concisely in clear, elder-friendly English using ₹ for amounts.';
 
+    const appGuide =
+      'GharKhata App Guide: Users create a zero-login Family Vault (#GHAR-XXXXX), scan bills/warranties/insurance via "+ Scan New Bill (AI)" (which compresses images and extracts structured items), track restaurant/grocery receipts separately in "Daily Expenses", view important docs in "All Records", and share via QR/Magic Link. To activate WhatsApp expiry alerts: copy "join twilio-trial" (or click Open WhatsApp) and send it once to +1 737 250 8034 on WhatsApp, save a 10-digit WhatsApp number in Onboarding or Settings, and click "Send Test WhatsApp Alert".';
+
     const response = await ai.models.generateContent({
       model: 'gemini-3.5-flash-lite',
-      contents: `You are GharKhata AI, a helpful family household assistant. Answer the user's question ONLY using the household records JSON below. ${languageInstruction}\n\nRecords JSON:\n${JSON.stringify(records)}\n\nQuestion: ${query}`,
+      contents: `You are GharKhata AI, a helpful family household assistant. Answer questions about the user's household records OR how to use GharKhata features (including WhatsApp alert activation) using the App Guide and Records JSON below. ${languageInstruction}\n\n${appGuide}\n\nRecords JSON:\n${JSON.stringify(records)}\n\nQuestion: ${query}`,
     });
 
     if (response.text) {
