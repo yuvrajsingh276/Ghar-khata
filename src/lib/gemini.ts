@@ -81,7 +81,7 @@ function fallbackAnswerQuery(
   ) {
     return lang === 'hi'
       ? 'घरखाता का उपयोग बहुत आसान है: 1) "+ Scan New Bill (AI)" से कोई भी बिल, वारंटी या रसीद अपलोड करें—AI खुद सारी जानकारी निकाल लेता है। 2) रेस्टोरेंट/किराना खर्च अलग से "Daily Expenses" में और जरूरी दस्तावेज़ "All Records" में दिखते हैं। 3) "Share Family Link" से QR या लिंक परिवार के साथ साझा करें।'
-      : 'Using GharKhata is simple: 1) Upload any bill, warranty, policy, or receipt via "+ Scan New Bill (AI)" and AI extracts all details automatically. 2) Everyday receipts go to "Daily Expenses" while important docs stay in "All Records". 3) Share access anytime via "Share Family Link" QR or magic link.';
+      : 'Using Ghar Khata is simple: 1) Upload any bill, warranty, policy, or receipt via "+ Scan New Bill (AI)" and AI extracts all details automatically. 2) Everyday receipts go to "Daily Expenses" while important docs stay in "All Records". 3) Share access anytime via "Share Family Link" QR or magic link.';
   }
 
   const findByKeyword = (keywords: string[]) =>
@@ -96,12 +96,15 @@ function fallbackAnswerQuery(
     );
 
   if (q.includes('electricity') || q.includes('jvvnl') || q.includes('बिजली') || q.includes('bill')) {
-    const rec = findByKeyword(['jvvnl', 'electricity', 'bill']) || records[0];
+    const rec = findByKeyword(['jvvnl', 'electricity', 'bill']);
     if (rec) {
       return lang === 'hi'
         ? `${rec.title_hi || rec.title} की राशि ₹${rec.amount.toLocaleString('en-IN')} है। अंतिम तिथि: ${rec.due_or_expiry_date}। उपभोक्ता नं: ${rec.consumer_or_policy_no}।`
         : `${rec.title} of ₹${rec.amount.toLocaleString('en-IN')} has due date ${rec.due_or_expiry_date}. Consumer No: ${rec.consumer_or_policy_no}.`;
     }
+    return lang === 'hi'
+      ? 'आपके घरखाता वॉल्ट में इस नाम से कोई बिजली का बिल नहीं मिला।'
+      : 'No electricity bill was found in your Ghar Khata vault.';
   }
 
   if (q.includes('insurance') || q.includes('car') || q.includes('hdfc') || q.includes('बीमा') || q.includes('कार')) {
@@ -111,6 +114,9 @@ function fallbackAnswerQuery(
         ? `${rec.title_hi || rec.title} (${rec.consumer_or_policy_no}) का प्रीमियम ₹${rec.amount.toLocaleString('en-IN')} है और समाप्ति तिथि ${rec.due_or_expiry_date} है।`
         : `${rec.title} (${rec.consumer_or_policy_no}) has a premium of ₹${rec.amount.toLocaleString('en-IN')} and expires on ${rec.due_or_expiry_date}.`;
     }
+    return lang === 'hi'
+      ? 'आपके घरखाता वॉल्ट में इस नाम से कोई बीमा पॉलिसी नहीं मिली।'
+      : 'No insurance policy was found in your Ghar Khata vault.';
   }
 
   if (q.includes('ro') || q.includes('kent') || q.includes('water') || q.includes('service') || q.includes('सर्विस')) {

@@ -73,10 +73,10 @@ function formatReminderMessage(params: {
   const amountLine =
     params.amount > 0 ? `\nAmount: ₹${Number(params.amount).toLocaleString('en-IN')}` : '';
   return (
-    `🔔 *GharKhata Smart Reminder*\n\n` +
+    `🔔 *Ghar Khata Smart Reminder*\n\n` +
     `Hello *${params.familyName}*,\n` +
     `Your *${params.itemTitle}* is due/expiring on *${params.expiryDate}*.${amountLine}\n\n` +
-    `Open your GharKhata Family Vault to review or mark it as paid.`
+    `Open your Ghar Khata Family Vault to review or mark it as paid.`
   );
 }
 

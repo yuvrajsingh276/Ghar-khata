@@ -128,7 +128,7 @@ export const SettingsPage: React.FC = () => {
     const msg =
       lang === 'hi'
         ? `मेरा घरखाता परिवार वॉल्ट कोड: #${vaultCode}\nसीधा लिंक: ${magicLink}`
-        : `My GharKhata Family Vault Code: #${vaultCode}\nMagic Link: ${magicLink}`;
+        : `My Ghar Khata Family Vault Code: #${vaultCode}\nMagic Link: ${magicLink}`;
     window.open(`https://wa.me/${targetDigits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   };
 

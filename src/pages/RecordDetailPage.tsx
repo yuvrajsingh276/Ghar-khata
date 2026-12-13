@@ -100,7 +100,7 @@ export const RecordDetailPage: React.FC = () => {
     const msg =
       lang === 'hi'
         ? `घरखाता रिकॉर्ड (#${vaultCode}):\n${title}\nराशि: ₹${record.amount.toLocaleString('en-IN')}\nतिथि: ${record.due_or_expiry_date}\nनंबर: ${record.consumer_or_policy_no}`
-        : `GharKhata Record (#${vaultCode}):\n${title}\nAmount: ₹${record.amount.toLocaleString('en-IN')}\nDate: ${record.due_or_expiry_date}\nRef: ${record.consumer_or_policy_no}`;
+        : `Ghar Khata Record (#${vaultCode}):\n${title}\nAmount: ₹${record.amount.toLocaleString('en-IN')}\nDate: ${record.due_or_expiry_date}\nRef: ${record.consumer_or_policy_no}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   };
 

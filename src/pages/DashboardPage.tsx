@@ -6,6 +6,7 @@ import {
   ArrowUp,
   ArrowUpDown,
   Camera,
+  Check,
   CheckCircle2,
   ChevronRight,
   Clock,
@@ -17,6 +18,7 @@ import {
   Sparkles,
   Umbrella,
   Users,
+  X,
 } from '../components/SolidIcons';
 import { PixelBackground } from '../components/PixelBackground';
 import { RecordCard } from '../components/RecordCard';
@@ -54,6 +56,7 @@ export const DashboardPage: React.FC = () => {
   const [aiAnswer, setAiAnswer] = useState<string | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
   const [aiVoiceActive, setAiVoiceActive] = useState(false);
+  const [voicePendingText, setVoicePendingText] = useState<string | null>(null);
   const [voiceRecordPreview, setVoiceRecordPreview] = useState<typeof records[number] | null>(null);
   const [mobileAiOpen, setMobileAiOpen] = useState(false);
 
@@ -143,7 +146,7 @@ export const DashboardPage: React.FC = () => {
     const msg =
       lang === 'hi'
         ? `नमस्ते घरखाता बॉट! मेरा परिवार वॉल्ट कोड #${vaultCode} है।`
-        : `Hi GharKhata Bot! Syncing document to Family Vault #${vaultCode}.`;
+        : `Hi Ghar Khata Bot! Syncing document to Family Vault #${vaultCode}.`;
     window.open(
       `https://wa.me/919829048210?text=${encodeURIComponent(msg)}`,
       '_blank',
@@ -152,7 +155,7 @@ export const DashboardPage: React.FC = () => {
     showToast(
       lang === 'hi'
         ? 'घरखाता WhatsApp बॉट खुल रहा है...'
-        : 'Opening GharKhata WhatsApp Bot...'
+        : 'Opening Ghar Khata WhatsApp Bot...'
     );
   };
 
@@ -560,35 +563,22 @@ export const DashboardPage: React.FC = () => {
                     lang={lang}
                     onListeningChange={setAiVoiceActive}
                     onStart={() => {
-                      const firstRec = records[0] || null;
-                      if (firstRec) {
-                        const recTitle = lang === 'hi' && firstRec.title_hi ? firstRec.title_hi : firstRec.title;
-                        setVoiceRecordPreview(firstRec);
-                        setAiQuery(recTitle);
-                      }
+                      setVoicePendingText(null);
+                      setAiQuery('');
+                    }}
+                    onInterim={(text) => {
+                      setAiQuery(text);
                     }}
                     onTranscript={(text) => {
-                      const q = text.toLowerCase();
-                      const match =
-                        records.find(
-                          (r) =>
-                            r.title.toLowerCase().includes(q) ||
-                            (r.title_hi || '').toLowerCase().includes(q) ||
-                            r.provider.toLowerCase().includes(q)
-                        ) || records[0] || null;
-                      if (match) setVoiceRecordPreview(match);
-                      handleAiSubmit(text);
+                      setAiQuery(text);
+                      setVoicePendingText(text);
                     }}
                     onUnsupported={() => {
-                      if (records[0]) {
-                        setVoiceRecordPreview(records[0]);
-                      } else {
-                        showToast(
-                          lang === 'hi'
-                            ? 'इस ब्राउज़र में वॉइस खोज उपलब्ध नहीं है'
-                            : 'Voice search is not supported in this browser'
-                        );
-                      }
+                      showToast(
+                        lang === 'hi'
+                          ? 'इस ब्राउज़र में वॉइस खोज उपलब्ध नहीं है'
+                          : 'Voice search is not supported in this browser'
+                      );
                     }}
                   />
                 </div>
@@ -602,6 +592,54 @@ export const DashboardPage: React.FC = () => {
                 <ArrowUp className="w-4 h-4" />
               </button>
             </form>
+
+            {aiVoiceActive && (
+              <div className="flex items-center gap-2.5 rounded-2xl bg-[#EFF4FF] dark:bg-[#201E29] border border-blue-200 dark:border-blue-800/60 px-3.5 py-2.5 text-xs font-semibold text-[#2563EB] dark:text-[#93C5FD]">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#2563EB] animate-ping shrink-0" />
+                <span>
+                  {lang === 'hi'
+                    ? 'सुन रहा हूँ... कृपया अपना सवाल बोलें'
+                    : 'Listening... Speak your question now'}
+                </span>
+              </div>
+            )}
+
+            {!aiVoiceActive && voicePendingText && (
+              <div className="flex items-center justify-between gap-2.5 rounded-2xl bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 px-3.5 py-2.5">
+                <div className="min-w-0 text-xs text-slate-800 dark:text-slate-200">
+                  <span className="font-semibold text-emerald-700 dark:text-emerald-400 mr-1.5">
+                    {lang === 'hi' ? 'सुना गया:' : 'Captured:'}
+                  </span>
+                  <span className="italic truncate">&ldquo;{voicePendingText}&rdquo;</span>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const q = voicePendingText;
+                      setVoicePendingText(null);
+                      handleAiSubmit(q);
+                    }}
+                    aria-label="Accept voice query"
+                    className="min-h-[32px] px-3 rounded-full bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
+                  >
+                    <Check className="w-3.5 h-3.5" />
+                    <span>{lang === 'hi' ? 'सही है' : 'Ask'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setVoicePendingText(null);
+                      setAiQuery('');
+                    }}
+                    aria-label="Discard voice query"
+                    className="min-h-[32px] w-[32px] rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-500 hover:text-slate-700 inline-flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
 
             {voiceRecordPreview && (
               <div className="rounded-2xl bg-[#F8FAFC] dark:bg-[#201E29] border border-[#E2E8F0] dark:border-[#2E2B3A] p-4 flex flex-col gap-2.5">

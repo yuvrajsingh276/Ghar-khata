@@ -4,10 +4,15 @@ import { Mic } from '../SolidIcons';
 interface VoicePillProps {
   lang?: 'en' | 'hi';
   onTranscript: (text: string) => void;
+  onInterim?: (text: string) => void;
   onStart?: () => void;
   onListeningChange?: (active: boolean) => void;
   onUnsupported?: () => void;
   className?: string;
+}
+
+interface SpeechRecognitionEventLike {
+  results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal?: boolean }>;
 }
 
 interface SpeechRecognitionInstance {
@@ -16,7 +21,7 @@ interface SpeechRecognitionInstance {
   maxAlternatives: number;
   start: () => void;
   stop: () => void;
-  onresult: ((event: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
   onerror: (() => void) | null;
   onend: (() => void) | null;
 }
@@ -24,6 +29,7 @@ interface SpeechRecognitionInstance {
 export const VoicePill: React.FC<VoicePillProps> = ({
   lang = 'en',
   onTranscript,
+  onInterim,
   onStart,
   onListeningChange,
   onUnsupported,
@@ -31,6 +37,7 @@ export const VoicePill: React.FC<VoicePillProps> = ({
 }) => {
   const [listening, setListening] = useState(false);
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+  const latestTranscriptRef = useRef('');
 
   useEffect(() => {
     return () => {
@@ -63,21 +70,41 @@ export const VoicePill: React.FC<VoicePillProps> = ({
     const SpeechRec = win.SpeechRecognition || win.webkitSpeechRecognition;
 
     if (!SpeechRec) {
-      setListening(true);
-      onListeningChange?.(true);
+      setListening(false);
+      onListeningChange?.(false);
       onUnsupported?.();
       return;
     }
 
     const rec = new SpeechRec();
     rec.lang = lang === 'hi' ? 'hi-IN' : 'en-IN';
-    rec.interimResults = false;
+    rec.interimResults = true;
     rec.maxAlternatives = 1;
+    latestTranscriptRef.current = '';
 
     rec.onresult = (event) => {
-      const transcript = event.results?.[0]?.[0]?.transcript?.trim();
-      if (transcript) {
-        onTranscript(transcript);
+      let combined = '';
+      let isFinal = false;
+      for (let i = 0; i < event.results.length; i++) {
+        const res = event.results[i];
+        if (res?.[0]?.transcript) {
+          combined += res[0].transcript;
+        }
+        if (res?.isFinal) isFinal = true;
+      }
+      const clean = combined.trim();
+      if (clean) {
+        latestTranscriptRef.current = clean;
+        onInterim?.(clean);
+        if (isFinal) {
+          onTranscript(clean);
+          latestTranscriptRef.current = '';
+          try {
+            rec.stop();
+          } catch {
+            // ignore
+          }
+        }
       }
     };
 
@@ -89,6 +116,10 @@ export const VoicePill: React.FC<VoicePillProps> = ({
     rec.onend = () => {
       setListening(false);
       onListeningChange?.(false);
+      if (latestTranscriptRef.current) {
+        onTranscript(latestTranscriptRef.current);
+        latestTranscriptRef.current = '';
+      }
     };
 
     recognitionRef.current = rec;
@@ -118,7 +149,7 @@ export const VoicePill: React.FC<VoicePillProps> = ({
       title={lang === 'hi' ? 'बोलकर खोजें' : 'Voice search'}
       className={`h-[32px] rounded-full inline-flex items-center gap-1.5 transition-all cursor-pointer shrink-0 select-none ${
         listening
-          ? 'px-3 bg-[#2563EB] text-white shadow-sm'
+          ? 'px-3 bg-[#2563EB] text-white shadow-[0_0_0_4px_rgba(37,99,235,0.22)] animate-pulse'
           : 'w-[32px] justify-center bg-[#EFF4FF] dark:bg-[#201E29] text-[#2563EB] dark:text-[#D4D2DF] hover:bg-blue-100 dark:hover:bg-[#2A2736] border border-blue-200/70 dark:border-[#2E2B3A]'
       } ${className}`}
     >

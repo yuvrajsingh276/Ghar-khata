@@ -294,7 +294,7 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         vault_code: vaultCode,
         title: record.title,
         title_hi: record.title_hi || record.title,
-        detail: 'scanned & saved via GharKhata AI.',
+        detail: 'scanned & saved via Ghar Khata AI.',
         detail_hi: 'घरखाता AI द्वारा स्कैन और सहेजा गया।',
         tone: 'blue',
         created_at: new Date().toISOString(),

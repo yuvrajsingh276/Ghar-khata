@@ -104,9 +104,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         <div className="flex flex-col space-y-6">
           {/* Brand */}
           <div className="flex items-center gap-3 px-2">
-            <div className="w-10 h-10 rounded-xl bg-[#2563EB] text-white font-bold flex items-center justify-center text-base shrink-0 select-none">
-              GK
-            </div>
+            <img
+              src="/favicon.svg"
+              alt="Ghar Khata"
+              className="w-10 h-10 rounded-xl shrink-0 select-none"
+            />
             <div>
               <div className="font-heading font-bold text-lg text-slate-900 dark:text-white tracking-tight leading-none">
                 {t.brandName}
@@ -195,9 +197,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 >
                   {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
                 </button>
-                <div className="lg:hidden w-8 h-8 rounded-lg bg-[#2563EB] text-white font-bold flex items-center justify-center text-xs shrink-0 select-none">
-                  GK
-                </div>
+                <img
+                  src="/favicon.svg"
+                  alt="Ghar Khata"
+                  className="lg:hidden w-8 h-8 rounded-lg shrink-0 select-none"
+                />
                 <span className="hidden sm:inline lg:hidden font-heading font-bold text-sm text-slate-900 dark:text-white truncate">
                   {t.brandName}
                 </span>
@@ -307,9 +311,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               {/* Top Row: Brand Lockup + Website Columns */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <div className="lg:col-span-5 flex items-center gap-3.5">
-                  <div className="w-12 h-12 rounded-2xl bg-[#2563EB] text-white font-heading font-bold flex items-center justify-center text-lg shadow-sm shrink-0 select-none">
-                    GK
-                  </div>
+                  <img
+                    src="/favicon.svg"
+                    alt="Ghar Khata"
+                    className="w-12 h-12 rounded-2xl shadow-sm shrink-0 select-none"
+                  />
                   <div className="leading-tight">
                     <div className="font-heading font-bold text-lg sm:text-xl tracking-tight text-white uppercase">
                       {t.brandName}
