@@ -122,16 +122,7 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
     );
 
-    const saveVaultProfile = useCallback(
-    async (updates: Partial<Pick<Vault, 'family_name' | 'recovery_whatsapp' | 'members_count'>>) => {
-      if (!vaultCode) return;
-      await updateVaultProfile(vaultCode, updates);
-      setVault((prev) => (prev ? { ...prev, ...updates } : prev));
-    },
-    [vaultCode]
-  );
-
-  return () => {
+    return () => {
       unsubscribe();
     };
   }, [vaultCode, loadVaultData]);
