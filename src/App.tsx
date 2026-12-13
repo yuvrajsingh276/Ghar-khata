@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { useVault, VaultProvider } from './context/VaultContext';
 import { AllRecordsPage } from './pages/AllRecordsPage';
@@ -90,9 +90,18 @@ const AppRoutes: React.FC = () => {
   );
 };
 
+const ScrollToTop: React.FC = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
+
 export function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <VaultProvider>
         <AppRoutes />
       </VaultProvider>

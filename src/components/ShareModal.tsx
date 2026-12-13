@@ -92,12 +92,19 @@ export const ShareModal: React.FC = () => {
         </div>
 
         <div className="rounded-[16px] bg-[#F3F5F9] dark:bg-[#0C0B10] p-5 border border-[#EAEEF4] dark:border-[#22202B] flex flex-col items-center gap-3">
-          <div className="p-3 rounded-[14px] bg-white border border-[#EAEEF4] shadow-xs inline-block">
-            <QRCodeSVG value={magicLink} size={168} level="M" includeMargin={false} />
+          <div className="p-2.5 rounded-[14px] bg-white border border-[#EAEEF4] shadow-xs inline-block">
+            <QRCodeSVG value={magicLink} size={176} level="M" includeMargin={true} />
           </div>
-          <p className="text-xs text-center text-[#475569] font-medium max-w-xs leading-normal">
-            {t.shareModal.qrCaption} <strong className="text-[#0F172A]">{familyName}</strong>
+          <p className="text-xs text-center text-[#475569] dark:text-slate-400 font-medium max-w-xs leading-normal">
+            {t.shareModal.qrCaption}{' '}
+            <strong className="text-[#0F172A] dark:text-white">{familyName}</strong>
           </p>
+          <a
+            href={magicLink}
+            className="text-[11px] font-mono text-[#2563EB] dark:text-[#60A5FA] hover:underline break-all text-center"
+          >
+            {magicLink}
+          </a>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -175,6 +175,32 @@ export async function getOrSeedVault(vaultCode: string): Promise<Vault | null> {
   return null;
 }
 
+export async function updateVaultProfile(
+  vaultCode: string,
+  updates: Partial<Pick<Vault, 'family_name' | 'recovery_whatsapp' | 'members_count'>>
+): Promise<void> {
+  const normalizedCode = normalizeVaultCode(vaultCode);
+  if (supabase) {
+    try {
+      await supabase
+        .from('vaults')
+        .update(updates)
+        .eq('vault_code', normalizedCode);
+    } catch {
+      // fallback to localStorage
+    }
+  }
+
+  const localVaults = readLocalVaults();
+  if (localVaults[normalizedCode]) {
+    localVaults[normalizedCode] = {
+      ...localVaults[normalizedCode],
+      ...updates,
+    };
+    writeLocalVaults(localVaults);
+  }
+}
+
 export async function lookupVaultByWhatsapp(phone: string): Promise<Vault | null> {
   const target = normalizePhone(phone);
   if (target.length < 6) return null;

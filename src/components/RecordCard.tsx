@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import {
   AlertTriangle,
   Car,
@@ -23,7 +24,8 @@ interface RecordCardProps {
 }
 
 export const RecordCard: React.FC<RecordCardProps> = ({ record }) => {
-  const { lang, t, vaultCode, markRecordDone, showToast } = useVault();
+  const { lang, t, vault, vaultCode, markRecordDone, showToast } = useVault();
+  const [sendingAlert, setSendingAlert] = useState(false);
   const navigate = useNavigate();
 
   const title = lang === 'hi' && record.title_hi ? record.title_hi : record.title;
@@ -181,7 +183,7 @@ export const RecordCard: React.FC<RecordCardProps> = ({ record }) => {
                 <span>{t.actions.viewBillPdf}</span>
               </button>
             ) : (
-              <div className="flex items-center justify-center w-full">
+              <div className="flex flex-col items-center gap-2.5 w-full">
                 <SlideCommit
                   label={record.category === 'insurance' ? t.actions.renewToday : t.actions.markPaid}
                   doneLabel={
@@ -195,6 +197,53 @@ export const RecordCard: React.FC<RecordCardProps> = ({ record }) => {
                   height={44}
                   radius={9999}
                 />
+                {vault?.recovery_whatsapp && (
+                  <button
+                    type="button"
+                    disabled={sendingAlert}
+                    onClick={async () => {
+                      setSendingAlert(true);
+                      try {
+                        const resp = await fetch('/api/send-whatsapp', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json' },
+                          body: JSON.stringify({
+                            phone: vault.recovery_whatsapp,
+                            familyName: vault.family_name || 'Family Audit',
+                            itemTitle: title,
+                            expiryDate: record.due_or_expiry_date,
+                            amount: record.amount,
+                          }),
+                        });
+                        const data = (await resp.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+                        if (!resp.ok || !data.ok) {
+                          throw new Error(data.error || 'Failed to send WhatsApp alert');
+                        }
+                        showToast(
+                          lang === 'hi'
+                            ? `${title} का WhatsApp अलर्ट भेजा गया!`
+                            : `WhatsApp alert sent for ${title}!`
+                        );
+                      } catch (err) {
+                        showToast(err instanceof Error ? err.message : 'Unable to send WhatsApp alert');
+                      } finally {
+                        setSendingAlert(false);
+                      }
+                    }}
+                    className="w-full min-h-[36px] rounded-full bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-[#16A34A] dark:text-emerald-400 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60"
+                  >
+                    <WhatsAppIcon className="w-3.5 h-3.5" />
+                    <span>
+                      {sendingAlert
+                        ? lang === 'hi'
+                          ? 'भेजा जा रहा है...'
+                          : 'Sending...'
+                        : lang === 'hi'
+                        ? 'WhatsApp अलर्ट भेजें'
+                        : 'Send Test WhatsApp Alert'}
+                    </span>
+                  </button>
+                )}
               </div>
             )}
           </>

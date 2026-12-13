@@ -55,6 +55,7 @@ export const SettingsPage: React.FC = () => {
     setShareModalOpen,
     leaveVault,
     showToast,
+    saveVaultProfile,
   } = useVault();
   const navigate = useNavigate();
 
@@ -68,6 +69,7 @@ export const SettingsPage: React.FC = () => {
   );
   const [recoveryWa, setRecoveryWa] = useState(vault?.recovery_whatsapp || '');
   const [copiedCode, setCopiedCode] = useState(false);
+  const [sendingTestWa, setSendingTestWa] = useState(false);
 
   const [members, setMembers] = useState<FamilyMember[]>(() => {
     try {
@@ -117,37 +119,87 @@ export const SettingsPage: React.FC = () => {
     }
   };
 
-  const handleSaveProfile = (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const raw = localStorage.getItem('gharkhata_vaults_v1');
-      const updatedMembers = members.map((m) =>
-        m.isAdmin
-          ? {
-              ...m,
-              name: familyName.trim() || m.name,
-              phone: recoveryWa.trim() || undefined,
-              whatsappSynced: Boolean(recoveryWa.trim()),
-            }
-          : m
-      );
-      setMembers(updatedMembers);
+  const openWhatsappWithCode = (rawPhone: string) => {
+    const digits = rawPhone.replace(/\D/g, '');
+    if (digits.length < 10 || !vaultCode) return;
+    const targetDigits = digits.length === 10 ? `91${digits}` : digits;
+    const magicLink = `${window.location.origin}/?vault=${encodeURIComponent(vaultCode)}`;
+    const msg =
+      lang === 'hi'
+        ? `मेरा घरखाता परिवार वॉल्ट कोड: #${vaultCode}\nसीधा लिंक: ${magicLink}`
+        : `My GharKhata Family Vault Code: #${vaultCode}\nMagic Link: ${magicLink}`;
+    window.open(`https://wa.me/${targetDigits}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+  };
 
-      if (raw && vaultCode) {
-        const map = JSON.parse(raw);
-        if (map[vaultCode]) {
-          map[vaultCode] = {
-            ...map[vaultCode],
-            family_name: familyName.trim() || 'Family Audit',
-            recovery_whatsapp: recoveryWa.trim(),
-            members_count: updatedMembers.length,
-          };
-          localStorage.setItem('gharkhata_vaults_v1', JSON.stringify(map));
-        }
-      }
-    } catch {
-      // ignore
+  const handleSendTestWhatsappAlert = async () => {
+    const digits = recoveryWa.replace(/\D/g, '');
+    if (digits.length < 10) {
+      showToast(
+        lang === 'hi'
+          ? 'कृपया पहले 10 अंकों का WhatsApp नंबर दर्ज करें'
+          : 'Please enter a valid 10-digit WhatsApp number first'
+      );
+      return;
     }
+
+    setSendingTestWa(true);
+    try {
+      const resp = await fetch('/api/send-whatsapp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          phone: recoveryWa,
+          familyName: familyName.trim() || vault?.family_name || 'Family Audit',
+          itemTitle: 'Sample Insurance Renewal Reminder',
+          expiryDate: new Date(Date.now() + 3 * 86400000).toISOString().slice(0, 10),
+          amount: 2480,
+        }),
+      });
+      const data = (await resp.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!resp.ok || !data.ok) {
+        throw new Error(data.error || 'Failed to send WhatsApp alert');
+      }
+      showToast(
+        lang === 'hi'
+          ? 'टेस्ट WhatsApp अलर्ट सफलतापूर्वक भेजा गया!'
+          : 'Test WhatsApp alert sent successfully!'
+      );
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Unable to send test alert';
+      showToast(msg);
+    } finally {
+      setSendingTestWa(false);
+    }
+  };
+
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const nextFamilyName = familyName.trim() || 'Family Audit';
+    const nextWhatsapp = recoveryWa.trim();
+    const waChanged = nextWhatsapp !== (vault?.recovery_whatsapp || '').trim();
+
+    const updatedMembers = members.map((m) =>
+      m.isAdmin
+        ? {
+            ...m,
+            name: nextFamilyName,
+            phone: nextWhatsapp || undefined,
+            whatsappSynced: Boolean(nextWhatsapp),
+          }
+        : m
+    );
+    setMembers(updatedMembers);
+
+    await saveVaultProfile({
+      family_name: nextFamilyName,
+      recovery_whatsapp: nextWhatsapp,
+      members_count: updatedMembers.length,
+    });
+
+    if (waChanged && nextWhatsapp.replace(/\D/g, '').length >= 10) {
+      openWhatsappWithCode(nextWhatsapp);
+    }
+
     showToast(lang === 'hi' ? 'वॉल्ट सेटिंग्स सहेजी गईं' : 'Vault settings saved');
   };
 
@@ -250,15 +302,6 @@ export const SettingsPage: React.FC = () => {
               : 'Manage family members, reminders, language, and session security.'}
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={handleLogout}
-          className="gk-btn-pdf px-5"
-        >
-          <LogOut className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <span>{lang === 'hi' ? 'लॉगआउट' : 'Logout'}</span>
-        </button>
       </div>
 
       {/* 1. Vault Identity & Access */}
@@ -340,7 +383,46 @@ export const SettingsPage: React.FC = () => {
                 {lang === 'hi' ? 'सहेजें' : 'Save'}
               </button>
             </div>
+            <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
+              {lang === 'hi'
+                ? "डेमो टेस्टिंग के दौरान WhatsApp अलर्ट पाने के लिए, WhatsApp पर एक बार +1 737 250 8034 पर 'join twilio-trial' भेजें।"
+                : "To receive WhatsApp alerts during demo testing, send 'join twilio-trial' to +1 737 250 8034 on WhatsApp once."}
+            </p>
           </div>
+
+          {recoveryWa.replace(/\D/g, '').length >= 10 && (
+            <div className="sm:col-span-2 flex flex-wrap justify-end gap-2">
+              <button
+                type="button"
+                disabled={sendingTestWa}
+                onClick={handleSendTestWhatsappAlert}
+                className="gk-btn-secondary text-xs px-4 !min-h-[38px]"
+              >
+                <WhatsAppIcon className="w-3.5 h-3.5 text-[#16A34A]" />
+                <span>
+                  {sendingTestWa
+                    ? lang === 'hi'
+                      ? 'भेजा जा रहा है...'
+                      : 'Sending...'
+                    : lang === 'hi'
+                    ? 'टेस्ट WhatsApp अलर्ट भेजें'
+                    : 'Send Test WhatsApp Alert'}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => openWhatsappWithCode(recoveryWa)}
+                className="gk-btn-whatsapp text-xs px-4 !min-h-[38px]"
+              >
+                <WhatsAppIcon className="w-3.5 h-3.5" inverse />
+                <span>
+                  {lang === 'hi'
+                    ? 'WhatsApp पर वॉल्ट कोड भेजें'
+                    : 'Send Vault Code on WhatsApp'}
+                </span>
+              </button>
+            </div>
+          )}
         </form>
       </section>
 

@@ -12,6 +12,7 @@ import {
   normalizeVaultCode,
   subscribeToVault,
   updateRecord,
+  updateVaultProfile,
 } from '../lib/supabase';
 import { ActivityLog, HouseholdRecord, Language, Vault } from '../types/vault';
 
@@ -42,6 +43,7 @@ interface VaultContextValue {
   saveNewRecord: (record: HouseholdRecord) => Promise<void>;
   removeRecord: (id: string) => Promise<void>;
   updateRecordNotesOrLocation: (id: string, location: string) => Promise<void>;
+  saveVaultProfile: (updates: Partial<Pick<Vault, 'family_name' | 'recovery_whatsapp' | 'members_count'>>) => Promise<void>;
 }
 
 const VaultContext = createContext<VaultContextValue | undefined>(undefined);
@@ -120,7 +122,16 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
     );
 
-    return () => {
+    const saveVaultProfile = useCallback(
+    async (updates: Partial<Pick<Vault, 'family_name' | 'recovery_whatsapp' | 'members_count'>>) => {
+      if (!vaultCode) return;
+      await updateVaultProfile(vaultCode, updates);
+      setVault((prev) => (prev ? { ...prev, ...updates } : prev));
+    },
+    [vaultCode]
+  );
+
+  return () => {
       unsubscribe();
     };
   }, [vaultCode, loadVaultData]);
@@ -325,6 +336,15 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [vaultCode, lang, showToast]
   );
 
+  const saveVaultProfile = useCallback(
+    async (updates: Partial<Pick<Vault, 'family_name' | 'recovery_whatsapp' | 'members_count'>>) => {
+      if (!vaultCode) return;
+      await updateVaultProfile(vaultCode, updates);
+      setVault((prev) => (prev ? { ...prev, ...updates } : prev));
+    },
+    [vaultCode]
+  );
+
   return (
     <VaultContext.Provider
       value={{
@@ -351,6 +371,7 @@ export const VaultProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         saveNewRecord,
         removeRecord,
         updateRecordNotesOrLocation,
+        saveVaultProfile,
       }}
     >
       {children}

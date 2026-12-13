@@ -1,8 +1,9 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
+  Camera,
   Check,
   Globe,
   Home,
@@ -55,6 +56,9 @@ export const OnboardingPage: React.FC = () => {
   // QR / Magic Link modal
   const [qrModalOpen, setQrModalOpen] = useState(false);
   const [magicInput, setMagicInput] = useState('');
+  const [cameraActive, setCameraActive] = useState(false);
+  const [cameraError, setCameraError] = useState('');
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const handleCreate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -138,9 +142,8 @@ export const OnboardingPage: React.FC = () => {
     }
   };
 
-  const handleMagicLinkOpen = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const raw = magicInput.trim();
+  const openScannedOrTypedValue = async (rawValue: string) => {
+    const raw = rawValue.trim();
     if (!raw) return;
     let code = raw;
     try {
@@ -159,6 +162,92 @@ export const OnboardingPage: React.FC = () => {
     } else {
       showToast(lang === 'hi' ? 'कोड मान्य नहीं है' : 'Invalid vault code or link');
     }
+  };
+
+  useEffect(() => {
+    if (!qrModalOpen) {
+      setCameraActive(false);
+      setCameraError('');
+      return;
+    }
+
+    let cancelled = false;
+    let stream: MediaStream | null = null;
+    let scanTimer: number | undefined;
+
+    const startCamera = async () => {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        setCameraError(
+          lang === 'hi'
+            ? 'इस ब्राउज़र में कैमरा उपलब्ध नहीं है। नीचे लिंक या कोड पेस्ट करें।'
+            : 'Camera not available in this browser. Paste your link or code below.'
+        );
+        return;
+      }
+
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: 'environment' } },
+          audio: false,
+        });
+        if (cancelled) {
+          stream.getTracks().forEach((tr) => tr.stop());
+          return;
+        }
+        if (videoRef.current) {
+          videoRef.current.srcObject = stream;
+          await videoRef.current.play().catch(() => undefined);
+          setCameraActive(true);
+        }
+
+        const BarcodeDetectorCtor = (
+          window as unknown as {
+            BarcodeDetector?: new (opts?: { formats?: string[] }) => {
+              detect: (src: HTMLVideoElement) => Promise<Array<{ rawValue?: string }>>;
+            };
+          }
+        ).BarcodeDetector;
+
+        if (BarcodeDetectorCtor) {
+          const detector = new BarcodeDetectorCtor({ formats: ['qr_code'] });
+          scanTimer = window.setInterval(async () => {
+            if (cancelled || !videoRef.current || videoRef.current.readyState < 2) return;
+            try {
+              const codes = await detector.detect(videoRef.current);
+              const hit = codes.find((c) => c.rawValue && c.rawValue.trim().length > 0);
+              if (hit?.rawValue) {
+                if (scanTimer) window.clearInterval(scanTimer);
+                stream?.getTracks().forEach((tr) => tr.stop());
+                await openScannedOrTypedValue(hit.rawValue);
+              }
+            } catch {
+              // ignore frame decode error
+            }
+          }, 300);
+        }
+      } catch {
+        if (!cancelled) {
+          setCameraError(
+            lang === 'hi'
+              ? 'कैमरा अनुमति नहीं मिली। कृपया नीचे लिंक या कोड पेस्ट करें।'
+              : 'Camera permission denied or unavailable. Paste your vault link or code below.'
+          );
+        }
+      }
+    };
+
+    void startCamera();
+
+    return () => {
+      cancelled = true;
+      if (scanTimer) window.clearInterval(scanTimer);
+      stream?.getTracks().forEach((tr) => tr.stop());
+    };
+  }, [qrModalOpen]);
+
+  const handleMagicLinkOpen = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await openScannedOrTypedValue(magicInput);
   };
 
   return (
@@ -317,6 +406,11 @@ export const OnboardingPage: React.FC = () => {
                         />
                         <p className="text-xs text-[#475569] dark:text-slate-400 mt-1.5">
                           {t.onboarding.recoveryWhatsappHelper}
+                        </p>
+                        <p className="text-[11px] text-[#475569] dark:text-slate-400 mt-1">
+                          {lang === 'hi'
+                            ? "डेमो टेस्टिंग के दौरान WhatsApp अलर्ट पाने के लिए, WhatsApp पर एक बार +1 737 250 8034 पर 'join twilio-trial' भेजें।"
+                            : "To receive WhatsApp alerts during demo testing, send 'join twilio-trial' to +1 737 250 8034 on WhatsApp once."}
                         </p>
                       </div>
                     </div>
@@ -695,6 +789,30 @@ export const OnboardingPage: React.FC = () => {
             <p className="text-xs text-[#475569] dark:text-slate-400">
               {t.onboarding.qrScannerDesc}
             </p>
+
+            {/* Live Camera QR Viewfinder */}
+            <div className="relative rounded-[12px] overflow-hidden bg-slate-950 border border-slate-200 dark:border-slate-700 aspect-[4/3] flex items-center justify-center">
+              <video
+                ref={videoRef}
+                playsInline
+                muted
+                className={`w-full h-full object-cover ${cameraActive ? 'block' : 'hidden'}`}
+              />
+              {cameraActive ? (
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <div className="w-44 h-44 rounded-2xl border-2 border-[#60A5FA] shadow-[0_0_0_9999px_rgba(15,23,42,0.35)]" />
+                </div>
+              ) : (
+                <div className="p-4 text-center space-y-2">
+                  <Camera className="w-7 h-7 text-slate-400 mx-auto" />
+                  <p className="text-xs text-slate-300">
+                    {cameraError ||
+                      (lang === 'hi' ? 'कैमरा शुरू हो रहा है...' : 'Starting camera...')}
+                  </p>
+                </div>
+              )}
+            </div>
+
             <input
               type="text"
               required
