@@ -16,6 +16,7 @@ import {
 import { AnimatedThemeToggler } from '../components/magicui/AnimatedThemeToggler';
 import HoldButton from '../components/reactbits/HoldButton';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
+import { SandboxActivationNotice } from '../components/SandboxActivationNotice';
 import { useVault } from '../context/VaultContext';
 
 interface FamilyMember {
@@ -383,11 +384,7 @@ export const SettingsPage: React.FC = () => {
                 {lang === 'hi' ? 'सहेजें' : 'Save'}
               </button>
             </div>
-            <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">
-              {lang === 'hi'
-                ? "डेमो टेस्टिंग के दौरान WhatsApp अलर्ट पाने के लिए, WhatsApp पर एक बार +1 737 250 8034 पर 'join twilio-trial' भेजें।"
-                : "To receive WhatsApp alerts during demo testing, send 'join twilio-trial' to +1 737 250 8034 on WhatsApp once."}
-            </p>
+            <SandboxActivationNotice />
           </div>
 
           {recoveryWa.replace(/\D/g, '').length >= 10 && (

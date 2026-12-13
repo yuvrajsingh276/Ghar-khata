@@ -19,6 +19,7 @@ import { AnimatedThemeToggler } from '../components/magicui/AnimatedThemeToggler
 import { PixelBackground } from '../components/PixelBackground';
 import SpecularButton from '../components/reactbits/SpecularButton';
 import { WhatsAppIcon } from '../components/WhatsAppIcon';
+import { SandboxActivationNotice } from '../components/SandboxActivationNotice';
 import { useVault } from '../context/VaultContext';
 import {
   generateRandomVaultCode,
@@ -407,11 +408,7 @@ export const OnboardingPage: React.FC = () => {
                         <p className="text-xs text-[#475569] dark:text-slate-400 mt-1.5">
                           {t.onboarding.recoveryWhatsappHelper}
                         </p>
-                        <p className="text-[11px] text-[#475569] dark:text-slate-400 mt-1">
-                          {lang === 'hi'
-                            ? "डेमो टेस्टिंग के दौरान WhatsApp अलर्ट पाने के लिए, WhatsApp पर एक बार +1 737 250 8034 पर 'join twilio-trial' भेजें।"
-                            : "To receive WhatsApp alerts during demo testing, send 'join twilio-trial' to +1 737 250 8034 on WhatsApp once."}
-                        </p>
+                        <SandboxActivationNotice />
                       </div>
                     </div>
                   </div>
