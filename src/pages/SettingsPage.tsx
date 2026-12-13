@@ -36,7 +36,7 @@ interface AlertPrefs {
 const getDefaultOwnerMember = (familyName?: string, recoveryWhatsapp?: string): FamilyMember[] => [
   {
     id: 'm-1',
-    name: familyName?.trim() || 'Vault Owner',
+    name: familyName?.trim() || 'Family Audit',
     role: 'Admin • Owner',
     phone: recoveryWhatsapp?.trim() || undefined,
     isAdmin: true,
@@ -61,7 +61,11 @@ export const SettingsPage: React.FC = () => {
   const membersStorageKey = `gharkhata_members_${vaultCode || 'default'}`;
   const prefsStorageKey = `gharkhata_prefs_${vaultCode || 'default'}`;
 
-  const [familyName, setFamilyName] = useState(vault?.family_name || 'Sharma Family Vault');
+  const [familyName, setFamilyName] = useState(
+    vault?.family_name && vault.family_name !== 'Family Audit' && vault.family_name !== 'Sharma Family Vault'
+      ? vault.family_name
+      : ''
+  );
   const [recoveryWa, setRecoveryWa] = useState(vault?.recovery_whatsapp || '');
   const [copiedCode, setCopiedCode] = useState(false);
 
@@ -134,7 +138,7 @@ export const SettingsPage: React.FC = () => {
         if (map[vaultCode]) {
           map[vaultCode] = {
             ...map[vaultCode],
-            family_name: familyName.trim() || 'My Family Vault',
+            family_name: familyName.trim() || 'Family Audit',
             recovery_whatsapp: recoveryWa.trim(),
             members_count: updatedMembers.length,
           };
@@ -312,6 +316,7 @@ export const SettingsPage: React.FC = () => {
               type="text"
               value={familyName}
               onChange={(e) => setFamilyName(e.target.value)}
+              placeholder="Family Audit"
               className="min-h-[44px] w-full rounded-xl border border-[#E2E8F0] dark:border-[#2E2B3A] bg-[#F8FAFC] dark:bg-[#201E29] px-3.5 text-sm text-slate-900 dark:text-[#F4F3F8] focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
             />
           </div>
@@ -365,7 +370,7 @@ export const SettingsPage: React.FC = () => {
           {members.map((member) => (
             <div
               key={member.id}
-              className="py-3 flex items-center justify-between gap-3"
+              className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <span className="w-9 h-9 rounded-full bg-[#EFF4FF] dark:bg-blue-950/70 text-[#1E3A8A] dark:text-blue-300 font-heading font-bold text-xs flex items-center justify-center shrink-0">
@@ -382,7 +387,7 @@ export const SettingsPage: React.FC = () => {
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0 flex-wrap justify-end">
+              <div className="flex items-center gap-2 shrink-0 flex-wrap pl-12 sm:pl-0 sm:justify-end">
                 <button
                   type="button"
                   onClick={() => handleSyncMemberWhatsapp(member)}

@@ -182,7 +182,7 @@ export const DashboardPage: React.FC = () => {
 
           <div className="relative z-10 space-y-3">
             <span className="text-xs font-semibold tracking-wide text-blue-200 block">
-              {vault?.family_name || 'Sharma Family Vault'}
+              {vault?.family_name || 'Family Audit'}
             </span>
             <h1 className="text-2xl sm:text-[34px] font-heading font-semibold tracking-[-0.02em] leading-[1.12] text-white max-w-[460px]">
               {lang === 'hi' ? 'सब कुछ एक जगह सुरक्षित।' : 'Everything in one place.'}

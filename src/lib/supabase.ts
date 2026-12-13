@@ -101,7 +101,7 @@ export async function createVault(
   const cleanedPhone = recoveryWhatsapp?.trim() ? normalizePhone(recoveryWhatsapp.trim()) : '';
   const vault: Vault = {
     vault_code: normalizedCode,
-    family_name: familyName?.trim() || 'Sharma Family Vault',
+    family_name: familyName?.trim() || 'Family Audit',
     recovery_whatsapp: cleanedPhone.length >= 6 ? cleanedPhone : undefined,
     members_count: 4,
     created_at: new Date().toISOString(),
@@ -153,7 +153,7 @@ export async function getOrSeedVault(vaultCode: string): Promise<Vault | null> {
 
   // If user enters a code in demo mode or opens ?vault=GHAR-48210, seed it seamlessly
   if (!supabase || normalizedCode === 'GHAR-48210' || normalizedCode === 'GHAR-4821') {
-    return createVault(normalizedCode, 'Sharma Family Vault');
+    return createVault(normalizedCode, 'Family Audit');
   }
 
   return null;

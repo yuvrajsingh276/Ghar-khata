@@ -115,15 +115,6 @@ export const DailyExpensesPage: React.FC = () => {
               : 'Itemized log of restaurant, grocery, and everyday receipts — separate from your Household Vault.'}
           </p>
         </div>
-
-        <button
-          type="button"
-          onClick={() => navigate('/scan')}
-          className="gk-btn-primary px-5"
-        >
-          <Camera className="w-4 h-4" />
-          <span>{lang === 'hi' ? 'नई रसीद जोड़ें' : 'Scan Receipt'}</span>
-        </button>
       </div>
 
       {/* 3-Column Spend KPI Strip */}

@@ -449,13 +449,13 @@ export const OnboardingPage: React.FC = () => {
                       <span>{joining ? t.onboarding.openingBtn : t.onboarding.openVaultBtn}</span>
                     </SpecularButton>
 
-                    <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
                       <button
                         type="button"
                         onClick={() => setQrModalOpen(true)}
-                        className="gk-btn-secondary flex-1 text-xs"
+                        className="gk-btn-secondary flex-1 text-xs whitespace-nowrap px-4"
                       >
-                        <QrCode className="w-4 h-4 text-[#1E3A8A] dark:text-blue-400" />
+                        <QrCode className="w-4 h-4 text-[#1E3A8A] dark:text-blue-400 shrink-0" />
                         <span>{t.onboarding.scanQrBtn}</span>
                       </button>
 
@@ -466,7 +466,7 @@ export const OnboardingPage: React.FC = () => {
                           setLookupError('');
                           setForgotOpen(true);
                         }}
-                        className="min-h-[44px] px-3 text-xs font-semibold text-[#1E3A8A] dark:text-blue-400 hover:underline cursor-pointer"
+                        className="min-h-[40px] px-3 text-xs font-semibold text-[#1E3A8A] dark:text-blue-400 hover:underline cursor-pointer whitespace-nowrap text-center"
                       >
                         {t.onboarding.forgotCodeLink}
                       </button>
