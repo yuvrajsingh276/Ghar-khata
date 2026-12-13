@@ -8,11 +8,9 @@ import {
   Globe,
   Home,
   KeyRound,
-  Lock,
   QrCode,
   RefreshCw,
   ShieldPlus,
-  Volume2,
   X,
 } from '../components/SolidIcons';
 import { AnimatedThemeToggler } from '../components/magicui/AnimatedThemeToggler';
@@ -31,8 +29,7 @@ export const OnboardingPage: React.FC = () => {
   const { t, lang, toggleLang, createNewVault, openVaultByCode, showToast } = useVault();
   const navigate = useNavigate();
 
-  const [mode, setMode] = useState<'create' | 'join'>('create');
-  const [joinHovered, setJoinHovered] = useState(false);
+  const [mode, setMode] = useState<'landing' | 'create' | 'join'>('landing');
 
   // Create vault state
   const [familyName, setFamilyName] = useState('');
@@ -267,86 +264,115 @@ export const OnboardingPage: React.FC = () => {
           <AnimatedThemeToggler />
         </header>
 
-        {/* Single Unified Split Card */}
+        {/* Onboarding Flow: Landing (Blue Card + 2 Choices) -> Create OR Join */}
         <main className="w-full my-auto flex flex-col items-center">
-          <div className="w-full max-w-[960px] rounded-[26px] overflow-hidden bg-white dark:bg-[#121118] border border-[#E2E8F0] dark:border-[#22202B] shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14)] grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            {/* LEFT PANEL — Banner-Design Art Direction + Slow One-Direction Pixel Drift + Big GharKhata */}
-            <div
-              className="lg:col-span-5 p-7 sm:p-9 text-white flex flex-col justify-between relative overflow-hidden min-h-[320px] lg:min-h-[560px]"
-              style={{
-                background: 'linear-gradient(145deg, #172554 0%, #1E3A8A 40%, #2563EB 100%)',
-              }}
-            >
-              {/* Soft banner radial highlight */}
+          {mode === 'landing' && (
+            <div className="w-full max-w-[500px] rounded-[26px] overflow-hidden bg-white dark:bg-[#121118] border border-[#E2E8F0] dark:border-[#22202B] shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14)] flex flex-col">
+              {/* BLUE GHAR KHATA MAIN CARD */}
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-300/15 blur-3xl"
-              />
+                className="p-7 sm:p-8 text-white flex flex-col justify-between relative overflow-hidden"
+                style={{
+                  background: 'linear-gradient(145deg, #172554 0%, #1E3A8A 40%, #2563EB 100%)',
+                }}
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-300/15 blur-3xl"
+                />
 
-              <PixelBackground />
+                <PixelBackground />
 
-              <div className="relative z-10 space-y-6">
-                <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white dark:bg-[#201E29] dark:border dark:border-[#2E2B3A] text-[#1E3A8A] dark:text-[#D4D2DF] text-xs font-bold shadow-sm">
-                  <span>{t.onboarding.zeroLoginPill}</span>
-                </div>
+                <div className="relative z-10 space-y-4 text-center flex flex-col items-center">
+                  <div className="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white dark:bg-[#201E29] dark:border dark:border-[#2E2B3A] text-[#1E3A8A] dark:text-[#D4D2DF] text-xs font-bold shadow-sm">
+                    <span>{t.onboarding.zeroLoginPill}</span>
+                  </div>
 
-                <div className="space-y-2.5">
-                  <h1 className="text-4xl sm:text-[46px] font-heading font-bold tracking-[-0.03em] leading-none text-white">
-                    {t.brandName}
-                  </h1>
-                  <p className="text-sm sm:text-base font-medium text-white/95 tracking-wide">
-                    {t.brandTagline}
+                  <div className="space-y-2">
+                    <h1 className="text-4xl sm:text-[42px] font-heading font-bold tracking-[-0.03em] leading-none text-white">
+                      {t.brandName}
+                    </h1>
+                    <p className="text-sm sm:text-base font-medium text-white/95 tracking-wide">
+                      {t.brandTagline}
+                    </p>
+                  </div>
+
+                  <p className="text-sm text-white/90 leading-relaxed max-w-[360px] mx-auto">
+                    {lang === 'hi'
+                      ? 'बिना किसी पासवर्ड या OTP के परिवार के सभी बिल, वारंटी और बीमा एक सुरक्षित वॉल्ट में रखें।'
+                      : 'Keep every household bill, warranty, and insurance policy in one shared family vault — no passwords or OTPs required.'}
                   </p>
                 </div>
 
-                <p className="text-sm text-white/90 leading-relaxed max-w-[330px]">
-                  {lang === 'hi'
-                    ? 'बिना किसी पासवर्ड या OTP के परिवार के सभी बिल, वारंटी और बीमा एक सुरक्षित वॉल्ट में रखें।'
-                    : 'Keep every household bill, warranty, and insurance policy in one shared family vault — no passwords or OTPs required.'}
-                </p>
+                <div className="relative z-10 mt-5 flex justify-center">
+                  <img
+                    src="/onboarding-vault-hero.webp"
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none select-none w-48 sm:w-56 opacity-100 object-contain drop-shadow-[0_16px_28px_rgba(15,23,42,0.35)]"
+                  />
+                </div>
               </div>
 
-              <div className="relative z-10 mt-6 mb-[10px] flex justify-center">
-                <img
-                  src="/onboarding-vault-hero.webp"
-                  alt=""
-                  aria-hidden="true"
-                  className="pointer-events-none select-none w-56 sm:w-64 lg:w-72 opacity-100 object-contain drop-shadow-[0_16px_28px_rgba(15,23,42,0.35)]"
-                />
-              </div>
+              {/* BOTTOM CHOICES: 1. Create New Family Vault, 2. Already have a family code */}
+              <div className="p-6 sm:p-7 space-y-3 bg-white dark:bg-[#121118]">
+                <SpecularButton
+                  type="button"
+                  onClick={() => setMode('create')}
+                  size="sm"
+                  radius={9999}
+                  tint="#2563EB"
+                  tintOpacity={0.96}
+                  textColor="#FFFFFF"
+                  lineColor="#93C5FD"
+                  baseColor="#1D4ED8"
+                  intensity={1.3}
+                  idleIntensity={0.85}
+                  speed={1.2}
+                  className="min-h-[46px] w-full font-heading font-semibold"
+                >
+                  <ShieldPlus className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{t.onboarding.createBtn}</span>
+                </SpecularButton>
 
-              <div className="relative z-10 pt-5 border-t border-white/20 space-y-2.5">
-                <div className="flex items-center gap-2.5 text-xs text-white font-medium">
-                  <Lock className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'ज़ीरो-लॉगिन परिवार की' : 'Zero-login family vault key'}</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs text-white font-medium">
-                  <Volume2 className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'हिंदी और अंग्रेज़ी वॉइस सपोर्ट' : 'Hindi & English voice read-aloud'}</span>
-                </div>
-                <div className="flex items-center gap-2.5 text-xs text-white font-medium">
-                  <RefreshCw className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
-                  <span>{lang === 'hi' ? 'सभी डिवाइस पर तुरंत सिंक' : 'Real-time family device sync'}</span>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setMode('join')}
+                  className="gk-btn-secondary w-full"
+                >
+                  <KeyRound className="w-4 h-4 shrink-0 text-[#2563EB] dark:text-blue-400" aria-hidden="true" />
+                  <span>
+                    {lang === 'hi'
+                      ? 'पहले से परिवार कोड है? वॉल्ट खोलें'
+                      : 'Already have a family code?'}
+                  </span>
+                </button>
               </div>
             </div>
+          )}
 
-            {/* RIGHT PANEL — Create New Vault (Default) OR Have a Code? */}
-            <div className="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-between">
-              {mode === 'create' ? (
-                <form onSubmit={handleCreate} className="flex flex-col justify-between h-full gap-6">
-                  <div className="space-y-4">
-                    <div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">
-                        {lang === 'hi' ? 'नया परिवार खाता' : 'New Household Setup'}
-                      </span>
-                      <h2 className="text-2xl font-bold text-[#0F172A] dark:text-white font-heading mt-1">
-                        {t.onboarding.createTitle}
-                      </h2>
-                      <p className="text-sm text-[#475569] dark:text-slate-400 mt-1">
-                        {t.onboarding.createDesc}
-                      </p>
-                    </div>
+          {mode === 'create' && (
+            <div className="w-full max-w-[540px] rounded-[26px] bg-white dark:bg-[#121118] border border-[#E2E8F0] dark:border-[#22202B] shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14)] p-7 sm:p-9">
+              <form onSubmit={handleCreate} className="flex flex-col gap-5">
+                <div className="space-y-3">
+                  <button
+                    type="button"
+                    onClick={() => setMode('landing')}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#2563EB] dark:text-slate-400 dark:hover:text-blue-400 transition-colors cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{lang === 'hi' ? 'वापस जाएं' : 'Back'}</span>
+                  </button>
+                  <div>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">
+                      {lang === 'hi' ? 'नया परिवार खाता' : 'New Household Setup'}
+                    </span>
+                    <h2 className="text-2xl font-bold text-[#0F172A] dark:text-white font-heading mt-1">
+                      {t.onboarding.createTitle}
+                    </h2>
+                    <p className="text-sm text-[#475569] dark:text-slate-400 mt-1">
+                      {t.onboarding.createDesc}
+                    </p>
+                  </div>
 
                     {/* Unified Setup Details Card (Part 1) */}
                     <div className="rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/60 border border-[#E2E8F0] dark:border-slate-700/80 divide-y divide-[#E2E8F0] dark:divide-slate-700/80 overflow-hidden">
@@ -413,74 +439,53 @@ export const OnboardingPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="flex flex-col gap-3.5 pt-1">
-                    <div className={`transition-all duration-200 ${joinHovered ? 'opacity-45 grayscale-[35%]' : 'opacity-100'}`}>
-                      <SpecularButton
-                        type="submit"
-                        disabled={creating}
-                        size="sm"
-                        radius={9999}
-                        tint="#2563EB"
-                        tintOpacity={0.96}
-                        textColor="#FFFFFF"
-                        lineColor="#93C5FD"
-                        baseColor="#1D4ED8"
-                        intensity={1.3}
-                        idleIntensity={0.85}
-                        speed={1.2}
-                        className="min-h-[46px] w-full font-heading font-semibold"
-                      >
-                        <ShieldPlus className="w-4 h-4 shrink-0" aria-hidden="true" />
-                        <span>{creating ? t.onboarding.creatingBtn : t.onboarding.createBtn}</span>
-                      </SpecularButton>
-                    </div>
-
-                    {/* Divider + Have a Code? */}
-                    <div className="flex items-center gap-3 py-1">
-                      <div className="h-px flex-1 bg-[#E2E8F0] dark:bg-slate-800" />
-                      <span className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
-                        {lang === 'hi' ? 'या' : 'or'}
-                      </span>
-                      <div className="h-px flex-1 bg-[#E2E8F0] dark:bg-slate-800" />
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setMode('join')}
-                      onMouseEnter={() => setJoinHovered(true)}
-                      onMouseLeave={() => setJoinHovered(false)}
-                      onFocus={() => setJoinHovered(true)}
-                      onBlur={() => setJoinHovered(false)}
-                      className={`min-h-[44px] rounded-full font-heading font-medium text-sm inline-flex items-center justify-center gap-2 transition-all duration-200 ease-in-out cursor-pointer select-none px-5 w-full border ${
-                        joinHovered
-                          ? 'bg-[#EEF2FF] dark:bg-[#201E29] text-[#2B59F2] dark:text-[#93C5FD] border-[#2B59F2] shadow-sm opacity-100 -translate-y-0.5'
-                          : 'bg-slate-100/70 dark:bg-[#201E29]/60 text-slate-400 dark:text-[#787488] border-slate-200 dark:border-[#2E2B3A] opacity-55'
-                      }`}
+                  <div className="pt-1">
+                    <SpecularButton
+                      type="submit"
+                      disabled={creating}
+                      size="sm"
+                      radius={9999}
+                      tint="#2563EB"
+                      tintOpacity={0.96}
+                      textColor="#FFFFFF"
+                      lineColor="#93C5FD"
+                      baseColor="#1D4ED8"
+                      intensity={1.3}
+                      idleIntensity={0.85}
+                      speed={1.2}
+                      className="min-h-[46px] w-full font-heading font-semibold"
                     >
-                      <KeyRound className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>
-                        {lang === 'hi'
-                          ? 'पहले से परिवार कोड है? वॉल्ट खोलें'
-                          : 'Already have a family code? Open Vault'}
-                      </span>
-                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    </button>
+                      <ShieldPlus className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <span>{creating ? t.onboarding.creatingBtn : t.onboarding.createBtn}</span>
+                    </SpecularButton>
                   </div>
                 </form>
-              ) : (
-                <form onSubmit={handleOpenVault} className="flex flex-col justify-between h-full gap-6">
-                  <div className="space-y-4">
-                    <div>
-                      <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">
-                        {lang === 'hi' ? 'मौजूदा वॉल्ट खोलें' : 'Existing Family Vault'}
-                      </span>
-                      <h2 className="text-2xl font-bold text-[#0F172A] dark:text-white font-heading mt-1">
-                        {t.onboarding.joinTitle}
-                      </h2>
-                      <p className="text-sm text-[#475569] dark:text-slate-400 mt-1">
-                        {t.onboarding.joinDesc}
-                      </p>
-                    </div>
+              </div>
+          )}
+
+          {mode === 'join' && (
+            <div className="w-full max-w-[480px] rounded-[26px] bg-white dark:bg-[#121118] border border-[#E2E8F0] dark:border-[#22202B] shadow-[0_24px_60px_-15px_rgba(15,23,42,0.14)] p-7 sm:p-9">
+              <form onSubmit={handleOpenVault} className="flex flex-col gap-5">
+                <div className="space-y-3">
+                  <button
+                    type="button"
+                    onClick={() => setMode('landing')}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[#2563EB] dark:text-slate-400 dark:hover:text-blue-400 transition-colors cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>{lang === 'hi' ? 'वापस जाएं' : 'Back'}</span>
+                  </button>
+                  <div>
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">
+                      {lang === 'hi' ? 'मौजूदा वॉल्ट खोलें' : 'Existing Family Vault'}
+                    </span>
+                    <h2 className="text-2xl font-bold text-[#0F172A] dark:text-white font-heading mt-1">
+                      {t.onboarding.joinTitle}
+                    </h2>
+                    <p className="text-sm text-[#475569] dark:text-slate-400 mt-1">
+                      {t.onboarding.joinDesc}
+                    </p>
+                  </div>
 
                     <div className="rounded-[14px] bg-[#F8FAFC] dark:bg-slate-800/80 p-5 border border-[#E2E8F0] dark:border-slate-700 space-y-3">
                       <label
@@ -585,9 +590,8 @@ export const OnboardingPage: React.FC = () => {
                     </button>
                   </div>
                 </form>
-              )}
-            </div>
-          </div>
+              </div>
+          )}
         </main>
 
         <footer className="mt-6 text-center text-xs text-[#475569] dark:text-slate-400 flex flex-wrap items-center justify-center gap-3">
