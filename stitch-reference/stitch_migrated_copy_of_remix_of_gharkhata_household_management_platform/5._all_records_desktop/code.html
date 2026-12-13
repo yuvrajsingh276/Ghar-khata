@@ -1,0 +1,587 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_dashboard" name="shell-type">
+<title>GharKhata — All Records</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #CBD5E1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="w-full min-h-[1024px] bg-gradient-to-b from-[#F6F4EF] to-[#EDE9E0] text-[#1B1C19] antialiased overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="w-full max-w-[1280px] mx-auto min-h-[1024px] flex bg-[#F6F4EF] shadow-sm" id="mainLayoutContainer" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Sidebar -->
+<aside class="sticky top-0 h-[1024px] w-[220px] shrink-0 bg-[#0F1D3D] border-r border-[#1E2D54] flex flex-col justify-between py-5 px-3.5 z-30 overflow-y-auto" data-stitch-vh="h-[1024px]===h-screen">
+<div class="flex flex-col space-y-6">
+<!-- App Brand -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-[10px] bg-white/10 backdrop-blur-md overflow-hidden flex items-center justify-center shrink-0 border border-white/15 p-1"><div class="w-full h-full bg-blue-600 rounded-[8px] flex items-center justify-center font-bold text-white text-base">GK</div></div>
+<div>
+<div class="font-heading font-bold text-lg text-white tracking-tight leading-none">GharKhata</div>
+<div class="text-[13px] text-gray-300 font-medium mt-1">Smart Family Vault</div>
+</div>
+</div>
+<!-- Family Vault Code Panel -->
+<div class="p-3.5 rounded-[10px] bg-[#162550] border border-white/10 shadow-inner">
+<div class="text-xs uppercase font-bold text-gray-300 tracking-wider">Family Vault Code</div>
+<div class="text-sm font-bold text-white tracking-wide mt-1 flex items-center justify-between">
+<span class="tabular-nums">#GHAR-4821</span>
+<span class="px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-emerald-300 text-xs font-bold border border-emerald-400/30">Active</span>
+</div>
+<div class="text-[13px] text-gray-300 mt-1.5 leading-snug">Zero-login shared household vault</div>
+</div>
+<!-- Navigation -->
+<nav aria-label="Main Navigation" class="space-y-1.5"><button class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-gray-300 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" type="button">
+<svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="font-heading font-medium text-white">Dashboard</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-gray-300 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" type="button">
+<svg class="w-5 h-5 text-blue-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="12" cy="13" r="3"></circle>
+</svg>
+<span class="font-heading font-medium text-white">Scan New Bill</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-semibold text-white bg-white/10 border-l-[3px] border-emerald-400 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" type="button">
+<svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="font-heading font-semibold text-white">All Records</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-gray-300 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" onclick="shareFamilyLink()" type="button">
+<svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="font-heading font-medium text-white">Share Family Link</span>
+</button></nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="pt-3">
+<div class="p-3.5 rounded-[10px] bg-white/5 border border-white/10 text-center">
+<div class="text-sm font-semibold text-white">Household Vault</div>
+<div class="text-xs text-gray-300 mt-0.5 tabular-nums">#GHAR-4821</div>
+<div class="text-xs text-emerald-400 mt-1.5 flex items-center justify-center gap-1.5 font-medium">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+<span>All members synced</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Column -->
+<div class="flex-1 min-w-0 flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-20 w-full bg-[#F6F4EF]/95 backdrop-blur-md border-b border-[#E2DFD7] px-6 py-3.5 flex items-center justify-between gap-4">
+<!-- Search Input -->
+<div class="flex-1 min-w-0 max-w-sm md:max-w-md">
+<div class="relative flex items-center">
+<svg class="w-5 h-5 text-gray-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<input aria-label="Search bills, policies, appliances" class="w-full h-10 pl-10 pr-4 text-sm bg-gray-50 rounded-[10px] border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:bg-white text-gray-800 placeholder-gray-400 transition-all" id="searchInput" placeholder="Search bills, policies, appliances..." type="text">
+</div>
+</div>
+<!-- Action Area -->
+<div class="flex items-center gap-3"><button class="h-9 px-3 py-1.5 rounded-lg bg-white hover:bg-gray-50 text-gray-700 hover:text-blue-900 text-xs font-semibold border border-gray-200 transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] cursor-pointer" type="button"><span class="text-sm leading-none">🇮🇳</span><span>EN / हिं</span></button><button class="h-9 px-3.5 py-1.5 rounded-lg bg-white border border-blue-200 hover:border-blue-400 text-blue-900 font-medium text-sm transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] cursor-pointer shadow-xs" onclick="shareFamilyLink()" type="button"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24"><path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Share Link</span></button></div>
+</header>
+<!-- Main Content -->
+<main class="p-6 flex-1 w-full space-y-6"><!-- Page Header Row -->
+<div class="flex flex-wrap items-center justify-between gap-4">
+<div>
+<div class="text-xs font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
+<span>Vault Records</span>
+<span>•</span>
+<span class="text-[#1E3A8A] tabular-nums font-semibold">#GHAR-4821</span>
+</div>
+<h1 class="text-2xl font-heading font-bold text-gray-900 tracking-tight mt-1">All Household Records</h1>
+<p class="text-sm text-gray-600 font-medium mt-0.5">14 Total Documents • 4 Categories • Synced with 4 Family Members</p>
+</div>
+<button class="h-11 px-5 rounded-[10px] bg-[#1E3A8A] hover:bg-blue-900 text-white text-sm font-heading font-bold flex items-center gap-2 shadow-sm transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2" type="button">
+<svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>+ Scan New Bill</span>
+</button>
+</div>
+<!-- Controls Card -->
+<div class="rounded-[14px] bg-white p-5 border border-[#E2E8F0] shadow-xs space-y-4">
+<!-- Full-width Search Input -->
+<div class="relative flex items-center">
+<svg class="w-5 h-5 text-gray-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<input aria-label="Filter records" class="w-full h-11 pl-10 pr-4 text-sm bg-gray-50 rounded-[12px] border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:bg-white text-gray-800 placeholder-gray-400 transition-all" id="recordSearchInput" placeholder="Filter by record name, provider, policy number..." type="text">
+</div>
+<!-- Filter Tabs & Sort Dropdown Bar -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-gray-100">
+<div aria-label="Record Category Filters" class="flex flex-wrap items-center gap-2" id="recordFilterTabs" role="tablist">
+<button aria-selected="true" class="filter-btn px-3.5 py-2 rounded-[10px] bg-[#1E3A8A] text-white text-[13px] font-heading font-semibold shadow-xs transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] cursor-pointer" onclick="setFilter(&#39;all&#39;, this)" role="tab" type="button">All Records (14)</button>
+<button aria-selected="false" class="filter-btn px-3.5 py-2 rounded-[10px] bg-gray-100 hover:bg-gray-200 text-gray-700 text-[13px] font-heading font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] cursor-pointer" onclick="setFilter(&#39;warranty&#39;, this)" role="tab" type="button">Warranties (5)</button>
+<button aria-selected="false" class="filter-btn px-3.5 py-2 rounded-[10px] bg-gray-100 hover:bg-gray-200 text-gray-700 text-[13px] font-heading font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] cursor-pointer" onclick="setFilter(&#39;bill&#39;, this)" role="tab" type="button">Bills &amp; Utility (4)</button>
+<button aria-selected="false" class="filter-btn px-3.5 py-2 rounded-[10px] bg-gray-100 hover:bg-gray-200 text-gray-700 text-[13px] font-heading font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] cursor-pointer" onclick="setFilter(&#39;insurance&#39;, this)" role="tab" type="button">Insurance (3)</button>
+<button aria-selected="false" class="filter-btn px-3.5 py-2 rounded-[10px] bg-gray-100 hover:bg-gray-200 text-gray-700 text-[13px] font-heading font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] cursor-pointer" onclick="setFilter(&#39;property&#39;, this)" role="tab" type="button">Property &amp; Docs (2)</button>
+<button aria-selected="false" class="filter-btn px-3.5 py-2 rounded-[10px] bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[13px] font-heading font-semibold transition-colors shrink-0 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] cursor-pointer" onclick="setFilter(&#39;urgent&#39;, this)" role="tab" type="button"><span>⚠️</span><span>Urgent (2)</span></button>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<label class="text-sm text-gray-600 font-semibold" for="sortDropdown">Sort by:</label>
+<select class="h-10 px-3 rounded-[10px] bg-gray-50 border border-gray-200 text-sm font-semibold text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] cursor-pointer" id="sortDropdown">
+<option value="urgency">Urgency</option>
+<option value="date">Date</option>
+<option value="amount">Amount</option>
+</select>
+</div>
+</div>
+</div>
+<!-- 2-Column Full Records Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="cardsGrid">
+<!-- Card 1: JVVNL Utility Bill -->
+<div class="item-card bg-white rounded-[14px] p-5 border border-gray-200 shadow-sm flex flex-col justify-between gap-4 transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20" data-amount="2480" data-date="2026-11-12" data-title="JVVNL Electricity Bill" data-type="bill" data-urgency-rank="1" data-urgent="true">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-[10px] bg-red-100 text-[#991B1B] flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<span class="text-xs font-semibold text-gray-600 block uppercase tracking-wider">Utility Bill</span>
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-xs font-bold mt-0.5 inline-block bg-red-100 text-red-800 border border-red-200">⚠ Overdue</span>
+</div>
+</div>
+<button aria-label="Listen to item details" class="audio-listen-btn w-10 h-10 rounded-[10px] bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="speakCard(&#39;JVVNL Electricity Bill of rupees 2480 is overdue.&#39;)" title="Listen" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24">
+<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+</svg>
+</button>
+</div>
+<div>
+<h3 class="text-base font-heading font-bold text-gray-900 leading-snug">JVVNL Electricity Bill</h3>
+<p class="text-base font-bold text-gray-900 mt-1 tabular-nums">Amount: ₹2,480</p>
+<p class="text-xs text-gray-600 mt-0.5 font-medium tabular-nums">Consumer No: 2109-8834-0192</p>
+</div>
+</div>
+<div class="pt-3.5 border-t border-gray-200 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<span class="text-[11px] text-gray-500 uppercase block font-bold">Due Date</span>
+<span class="text-sm font-bold text-red-600 tabular-nums">Due 12 Nov 2026</span>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="h-11 px-4 rounded-[10px] bg-[#1E3A8A] text-white text-sm font-heading font-semibold hover:bg-blue-900 transition-colors shadow-sm flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2" onclick="markCardPaid(this, &#39;Paid&#39;)" type="button">
+<span>Mark as Paid</span>
+</button>
+<button class="h-11 px-3.5 rounded-[10px] bg-gray-100 hover:bg-gray-200 text-gray-900 text-sm font-heading font-semibold transition-colors flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" type="button">
+<span>View Bill PDF</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: HDFC Ergo Insurance -->
+<div class="item-card bg-white rounded-[14px] p-5 border border-gray-200 shadow-sm flex flex-col justify-between gap-4 transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20" data-amount="14200" data-date="2026-11-25" data-title="HDFC Ergo Insurance" data-type="insurance" data-urgency-rank="2" data-urgency-title="true">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-[10px] bg-blue-100 text-[#1E3A8A] flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<span class="text-xs font-semibold text-gray-600 block uppercase tracking-wider">Vehicle Insurance</span>
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-xs font-bold mt-0.5 inline-block bg-amber-50 text-amber-800 border border-amber-200">⚠ Expires Today</span>
+</div>
+</div>
+<button aria-label="Listen to item details" class="audio-listen-btn w-10 h-10 rounded-[10px] bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="speakCard(&#39;HDFC Ergo car insurance premium of 14200 rupees expires today.&#39;)" title="Listen" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24">
+<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+</svg>
+</button>
+</div>
+<div>
+<h3 class="text-base font-heading font-bold text-gray-900 leading-snug">HDFC Ergo Insurance</h3>
+<p class="text-base font-bold text-gray-900 mt-1 tabular-nums">Premium: ₹14,200</p>
+<p class="text-xs text-gray-600 mt-0.5" font-medium">Maruti Brezza • <span class="tabular-nums">#RJ14-CX-8120</span></p>
+</div>
+</div>
+<div class="pt-3.5 border-t border-gray-200 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<span class="text-[11px] text-gray-500 uppercase block font-bold">Status</span>
+<span class="text-sm font-bold text-amber-800">Renews Today</span>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="h-11 px-4 rounded-[10px] bg-[#1E3A8A] text-white text-sm font-heading font-semibold hover:bg-blue-900 transition-colors shadow-sm flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2" onclick="markCardPaid(this, &#39;Renewed&#39;)" type="button">
+<span>Renew Today</span>
+</button>
+<button class="h-11 px-3.5 rounded-[10px] bg-gray-100 hover:bg-gray-200 text-gray-900 text-sm font-heading font-semibold transition-colors flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" type="button">
+<span>View Policy</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Kent RO Purifier -->
+<div class="item-card bg-white rounded-[14px] p-5 border border-gray-200 shadow-sm flex flex-col justify-between gap-4 transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20" data-amount="18500" data-date="2027-07-15" data-title="Kent Grand+ RO Purifier" data-type="warranty" data-urgency-rank="3" data-urgent="false">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-[10px] bg-emerald-100 text-[#065F46] flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<span class="text-xs font-semibold text-gray-600 block uppercase tracking-wider">Water Purifier</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-bold mt-0.5 inline-block bg-emerald-100 text-emerald-800 border border-emerald-200">✓ Active / Safe</span>
+</div>
+</div>
+<button aria-label="Listen to item details" class="audio-listen-btn w-10 h-10 rounded-[10px] bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="speakCard(&#39;Kent Grand Plus RO warranty active until 15 July 2027.&#39;)" title="Listen" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+</svg>
+</button>
+</div>
+<div>
+<h3 class="text-base font-heading font-bold text-gray-900 leading-snug">Kent Grand+ RO Purifier</h3>
+<p class="text-sm text-gray-900 mt-1 font-medium">Warranty Expiry: <strong class="font-bold text-gray-900 tabular-nums">15 July 2027</strong></p>
+<p class="text-xs text-gray-600 mt-0.5">Croma Jaipur • <span class="tabular-nums">Inv: CR-88219</span></p>
+</div>
+</div>
+<div class="pt-3.5 border-t border-gray-200 flex items-center justify-between gap-2">
+<button class="h-11 px-3.5 rounded-[8px] border-2 border-[#1E3A8A] text-[#1E3A8A] text-sm font-heading font-semibold hover:bg-blue-50 transition-colors flex items-center justify-center cursor-pointer flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" type="button"><span>Call Service</span></button>
+<button class="h-11 px-3.5 rounded-[8px] bg-[#DC2626] hover:bg-red-700 text-white text-sm font-heading font-semibold transition-colors flex items-center justify-center cursor-pointer flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600" type="button"><span>Invoice PDF</span></button>
+</div>
+</div>
+<!-- Card 4: LG Washing Machine -->
+<div class="item-card bg-white rounded-[14px] p-5 border border-gray-200 shadow-sm flex flex-col justify-between gap-4 transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20" data-amount="38000" data-date="2034-10-01" data-title="LG Front-Load Washing Machine" data-type="warranty" data-urgency-rank="4" data-urgent="false">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-[10px] bg-gray-100 text-gray-800 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5 text-gray-800" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<rect height="20" rx="3" stroke-linecap="round" stroke-linejoin="round" width="16" x="4" y="2"></rect>
+<circle cx="12" cy="13" r="5" stroke-linecap="round" stroke-linejoin="round"></circle>
+<circle cx="12" cy="13" r="2" stroke-linecap="round" stroke-linejoin="round"></circle>
+<circle cx="8" cy="6" fill="currentColor" r="1"></circle>
+<line stroke-linecap="round" x1="12" x2="16" y1="6" y2="6"></line>
+</svg>
+</div>
+<div>
+<span class="text-xs font-semibold text-gray-600 block uppercase tracking-wider">Home Appliance</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-bold mt-0.5 inline-block bg-emerald-100 text-emerald-800 border border-emerald-200">✓ Motor Safe</span>
+</div>
+</div>
+<button aria-label="Listen to item details" class="audio-listen-btn w-10 h-10 rounded-[10px] bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="speakCard(&#39;LG Washing Machine motor warranty is active until 2034.&#39;)" title="Listen" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24">
+<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+</svg>
+</button>
+</div>
+<div>
+<h3 class="text-base font-heading font-bold text-gray-900 leading-snug">LG Washing Machine</h3>
+<p class="text-sm text-gray-900 mt-1 font-medium">Motor Warranty: <strong class="text-emerald-800 font-bold tabular-nums">Until 2034 (10 Yrs)</strong></p>
+<p class="text-xs text-gray-600 mt-0.5">Unit ended Oct 2026 • <span class="tabular-nums">FHM1208ZDL</span></p>
+</div>
+</div>
+<div class="pt-3.5 border-t border-gray-200 flex items-center justify-between gap-2">
+<button class="h-11 px-3.5 rounded-[8px] border-2 border-[#1E3A8A] text-[#1E3A8A] text-sm font-heading font-semibold hover:bg-blue-50 transition-colors flex items-center justify-center cursor-pointer flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" type="button"><span>Call LG Care</span></button>
+<button class="h-11 px-3.5 rounded-[8px] bg-[#DC2626] hover:bg-red-700 text-white text-sm font-heading font-semibold transition-colors flex items-center justify-center cursor-pointer flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-600" type="button"><span>Invoice PDF</span></button>
+</div>
+</div>
+<!-- Card 5: Airtel Xstream Fiber -->
+<div class="item-card bg-white rounded-[14px] p-5 border border-gray-200 shadow-sm flex flex-col justify-between gap-4 transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20" data-amount="1179" data-date="2026-12-04" data-title="Airtel Xstream Fiber" data-type="bill" data-urgency-rank="5" data-urgent="false">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-[10px] bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<span class="text-xs font-semibold text-gray-600 block uppercase tracking-wider">Internet &amp; Fiber</span>
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-xs font-bold mt-0.5 inline-block bg-emerald-100 text-emerald-800 border border-emerald-200">✓ Paid</span>
+</div>
+</div>
+<button aria-label="Listen to item details" class="audio-listen-btn w-10 h-10 rounded-[10px] bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="speakCard(&#39;Airtel Xstream Fiber bill of rupees 1179 next due on 4 December 2026.&#39;)" title="Listen" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24">
+<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+</svg>
+</button>
+</div>
+<div>
+<h3 class="text-base font-heading font-bold text-gray-900 leading-snug">Airtel Xstream Fiber</h3>
+<p class="text-base font-bold text-gray-900 mt-1 tabular-nums">Amount: ₹1,179/mo</p>
+<p class="text-xs text-gray-600 mt-0.5 font-medium tabular-nums">Account: 0141-893041 • Speed: 200 Mbps</p>
+</div>
+</div>
+<div class="pt-3.5 border-t border-gray-200 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<span class="text-[11px] text-gray-500 uppercase block font-bold">Next Due</span>
+<span class="text-sm font-semibold text-gray-800 tabular-nums">04 Dec 2026</span>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="h-11 px-3.5 rounded-[10px] border-2 border-[#1E3A8A] text-[#1E3A8A] text-sm font-heading font-semibold hover:bg-blue-50 transition-colors flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" type="button">
+<span>Manage Plan</span>
+</button>
+<button class="h-11 px-3.5 rounded-[8px] bg-white border border-gray-200 hover:bg-gray-50 text-gray-900 text-sm font-heading font-semibold transition-colors flex items-center justify-center cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" type="button"><span>Receipt PDF</span></button>
+</div>
+</div>
+</div>
+<!-- Card 6: LIC Jeevan Anand Policy -->
+<div class="item-card bg-white rounded-[14px] p-5 border border-gray-200 shadow-sm flex flex-col justify-between gap-4 transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20" data-amount="24500" data-date="2027-01-28" data-title="LIC Jeevan Anand Policy" data-type="insurance" data-urgency-rank="6" data-urgent="false">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-[10px] bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M12 2v20m0-20a9 9 0 019 9H3a9 9 0 019-9zm0 20a3 3 0 01-3-3h6a3 3 0 01-3 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<span class="text-xs font-semibold text-gray-600 block uppercase tracking-wider">Life Insurance</span>
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-xs font-bold mt-0.5 inline-block bg-emerald-100 text-emerald-800 border border-emerald-200">✓ Active</span>
+</div>
+</div>
+<button aria-label="Listen to item details" class="audio-listen-btn w-10 h-10 rounded-[10px] bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="speakCard(&#39;LIC Jeevan Anand annual premium of 24500 rupees next due 28 January 2027.&#39;)" title="Listen" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24">
+<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+</svg>
+</button>
+</div>
+<div>
+<h3 class="text-base font-heading font-bold text-gray-900 leading-snug">LIC Jeevan Anand Policy</h3>
+<p class="text-base font-bold text-gray-900 mt-1 tabular-nums">Premium: ₹24,500/yr</p>
+<p class="text-xs text-gray-600 mt-0.5 font-medium">Policy No: <span class="tabular-nums">184-930-492</span> • Sum Assured: ₹10,00,000</p>
+</div>
+</div>
+<div class="pt-3.5 border-t border-gray-200 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<span class="text-[11px] text-gray-500 uppercase block font-bold">Next Premium</span>
+<span class="text-sm font-semibold text-gray-800 tabular-nums">28 Jan 2027</span>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="h-11 px-4 rounded-[10px] bg-[#1E3A8A] text-white text-sm font-heading font-semibold hover:bg-blue-900 transition-colors shadow-sm flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2" type="button">
+<span>Pay Premium</span>
+</button>
+<button class="h-11 px-3.5 rounded-[8px] bg-white border border-gray-200 hover:bg-gray-50 text-gray-900 text-sm font-heading font-semibold transition-colors flex items-center justify-center cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" type="button"><span>Policy Bond</span></button>
+</div>
+</div>
+</div>
+</div></main>
+</div>
+</div>
+<!-- Shared Link Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none" id="toastNotification">
+<div class="bg-gray-900 text-white px-4 py-3 rounded-[10px] shadow-lg flex items-center gap-3 border border-gray-700 text-sm font-medium">
+<svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span id="toastMessage">Vault link #GHAR-4821 copied to clipboard!</span>
+</div>
+</div>
+<!-- JavaScript Functionality -->
+<script>
+    let activeFilter = 'all';
+    const cards = document.querySelectorAll('.item-card');
+    const searchInput = document.getElementById('searchInput');
+    const sortDropdown = document.getElementById('sortDropdown');
+
+    // Toast handler
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      if (toast && toastMsg) {
+        toastMsg.textContent = message;
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 2800);
+      }
+    }
+
+    function shareFamilyLink() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.origin + '/vault/GHAR-4821').catch(() => {});
+      }
+      showToast('Vault link #GHAR-4821 copied to clipboard!');
+    }
+
+    // Filter handling
+    function setFilter(type, btn) {
+      activeFilter = type;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.setAttribute('aria-selected', 'false');
+        if (b.textContent.includes('Urgent')) {
+          b.className = 'filter-btn px-3 py-1.5 rounded-[10px] bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[13px] font-heading font-medium transition-colors shrink-0 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer';
+        } else {
+          b.className = 'filter-btn px-3 py-1.5 rounded-[10px] bg-gray-100 hover:bg-gray-200 text-gray-800 text-[13px] font-heading font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer';
+        }
+      });
+
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'filter-btn px-3 py-1.5 rounded-[10px] bg-[#1E3A8A] text-white text-[13px] font-heading font-medium shadow-xs transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer';
+      applyFiltersAndSearch();
+    }
+
+    // Wire Review Now button in Attention Items Card
+    function reviewUrgentItems() {
+      const urgentBtn = Array.from(document.querySelectorAll('.filter-btn')).find(b => b.textContent.includes('Urgent'));
+      if (urgentBtn) {
+        setFilter('urgent', urgentBtn);
+      }
+      const grid = document.getElementById('cardsGrid');
+      if (grid) {
+        grid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    // Unified Card Filtering + Search
+    function applyFiltersAndSearch() {
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      cards.forEach(card => {
+        const titleMatch = !query || card.dataset.title.toLowerCase().includes(query);
+        let categoryMatch = false;
+
+        if (activeFilter === 'all') {
+          categoryMatch = true;
+        } else if (activeFilter === 'urgent') {
+          categoryMatch = card.dataset.urgent === 'true';
+        } else {
+          categoryMatch = card.dataset.type === activeFilter;
+        }
+
+        if (titleMatch && categoryMatch) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFiltersAndSearch);
+    }
+
+    // Sort Dropdown Functionality
+    if (sortDropdown) {
+      sortDropdown.addEventListener('change', () => {
+        const grid = document.getElementById('cardsGrid');
+        const cardArray = Array.from(cards);
+        const sortVal = sortDropdown.value;
+
+        cardArray.sort((a, b) => {
+          if (sortVal === 'urgency') {
+            const rankA = parseInt(a.dataset.urgencyRank || '99', 10);
+            const rankB = parseInt(b.dataset.urgencyRank || '99', 10);
+            return rankA - rankB;
+          } else if (sortVal === 'name') {
+            return a.dataset.title.localeCompare(b.dataset.title);
+          }
+          return 0;
+        });
+
+        cardArray.forEach(c => grid.appendChild(c));
+      });
+    }
+
+    // Mark as paid handler
+    function markCardPaid(btn, text) {
+      const card = btn.closest('.item-card');
+      const badge = card.querySelector('.card-status-badge');
+      if (badge) {
+        badge.textContent = 'âœ“ ' + text;
+        badge.className = 'card-status-badge px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold mt-0.5 inline-block';
+      }
+      btn.textContent = 'âœ“ ' + text;
+      btn.disabled = true;
+      btn.className = 'h-11 px-4 rounded-[10px] bg-gray-100 text-gray-500 text-sm font-heading font-semibold cursor-default';
+    }
+
+    // Speech handler
+    function speakCard(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-IN';
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    // AI Query handler
+    function populateAiPrompt(text) {
+      const input = document.getElementById('aiInput');
+      if (input) {
+        input.value = text;
+        handleAiQuery();
+      }
+    }
+
+    function handleAiQuery() {
+      const input = document.getElementById('aiInput');
+      const resBox = document.getElementById('aiResponseBox');
+      const val = input.value.trim().toLowerCase();
+      if (!val) return;
+
+      resBox.classList.remove('hidden');
+      if (val.includes('electricity') || val.includes('bill')) {
+        resBox.textContent = 'JVVNL Electricity Bill of â‚¹2,480 was due on 12 November 2026. Consumer Number: 2109-8834-0192.';
+      } else if (val.includes('insurance') || val.includes('car')) {
+        resBox.textContent = 'HDFC Ergo Car Insurance (#2309-8120) for Maruti Brezza is expiring today, 25 Nov 2026. Premium: â‚¹14,200.';
+      } else if (val.includes('ro') || val.includes('water')) {
+        resBox.textContent = 'Kent Grand+ RO Purifier is active and covered under warranty until 15 July 2027 (Purchased: Croma Jaipur).';
+      } else {
+        resBox.textContent = 'LG Washing Machine standard warranty ended Oct 2026, but the Direct Drive Motor is protected until 2034.';
+      }
+    }
+  </script>
+
+
+
+
+
+
+
+
+</body></html>

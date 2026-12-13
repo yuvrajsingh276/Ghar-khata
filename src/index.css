@@ -1,0 +1,379 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'DM Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F3F5F9;
+    color: #0F172A;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  html.dark body {
+    background-color: #0C0B10;
+    color: #F4F3F8;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+@property --gk-ray-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes gk-ray-spin {
+  to {
+    --gk-ray-angle: 360deg;
+  }
+}
+
+@layer components {
+  .gk-main-card {
+    @apply rounded-[20px] text-white border border-white/10 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.38)] bg-gradient-to-br from-[#0F172A] via-[#172554] to-[#1E3A8A] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-10px_rgba(30,58,138,0.45)];
+  }
+
+  .gk-card {
+    @apply bg-white dark:bg-[#121118] rounded-[20px] border border-[#E2E8F0] dark:border-[#22202B] shadow-[0_4px_24px_-4px_rgba(15,23,42,0.05)] dark:shadow-[0_12px_36px_-10px_rgba(0,0,0,0.8)];
+  }
+
+  .gk-border-glow {
+    background: conic-gradient(
+      from var(--gk-ray-angle),
+      rgba(226, 232, 240, 0.85) 0deg,
+      var(--gk-glow-color, rgba(37, 99, 235, 0.35)) 60deg,
+      var(--gk-glow-accent, rgba(147, 197, 253, 0.75)) 90deg,
+      var(--gk-glow-color, rgba(37, 99, 235, 0.35)) 120deg,
+      rgba(226, 232, 240, 0.85) 200deg,
+      rgba(226, 232, 240, 0.85) 360deg
+    );
+    animation: gk-ray-spin var(--gk-glow-duration, 6s) linear infinite;
+  }
+
+  html.dark .gk-border-glow {
+    background: conic-gradient(
+      from var(--gk-ray-angle),
+      #22202B 0deg,
+      var(--gk-glow-color, rgba(59, 130, 246, 0.35)) 60deg,
+      var(--gk-glow-accent, rgba(147, 197, 253, 0.65)) 90deg,
+      var(--gk-glow-color, rgba(59, 130, 246, 0.35)) 120deg,
+      #22202B 200deg,
+      #22202B 360deg
+    );
+  }
+
+  .gk-ai-multicolor-glow {
+    position: relative;
+    padding: 2px;
+    border-radius: 22px;
+    background: conic-gradient(
+      from var(--gk-ray-angle),
+      #3B82F6 0deg,
+      #8B5CF6 72deg,
+      #EC4899 144deg,
+      #F59E0B 216deg,
+      #10B981 288deg,
+      #3B82F6 360deg
+    );
+    animation: gk-ray-spin 2.6s linear infinite;
+    box-shadow: 0 0 28px -4px rgba(99, 102, 241, 0.45), 0 0 18px -4px rgba(236, 72, 153, 0.35);
+  }
+
+  .gk-card-header-pill-dark {
+    @apply min-h-[34px] px-3.5 rounded-full text-xs font-semibold text-white bg-white/15 border border-white/20 hover:bg-white/25 transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0;
+  }
+
+  .gk-card-header-pill {
+    @apply min-h-[34px] px-3.5 rounded-full text-xs font-medium text-slate-600 dark:text-[#D4D2DF] bg-white dark:bg-[#201E29] border border-slate-200 dark:border-[#2E2B3A] hover:bg-slate-50 dark:hover:bg-[#2A2736] hover:text-[#2B59F2] dark:hover:text-[#F4F3F8] hover:border-blue-200 dark:hover:border-[#3D394C] transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0;
+  }
+
+  .gk-btn {
+    @apply min-h-[44px] rounded-full font-heading font-medium text-sm inline-flex items-center justify-center gap-2 transition-all duration-200 ease-in-out cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B66F5] focus-visible:ring-offset-2 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none;
+  }
+
+  /* Primary Pill Button with Surrounding Light Ray Animation */
+  .gk-btn-primary {
+    @apply relative min-h-[44px] rounded-full font-heading font-medium text-sm inline-flex items-center justify-center gap-2 transition-all duration-200 ease-in-out cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B66F5] focus-visible:ring-offset-2 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none px-5 text-white border-2 border-transparent shadow-[0_6px_18px_-4px_rgba(43,89,242,0.42)] hover:-translate-y-0.5 hover:shadow-[0_10px_22px_-4px_rgba(43,89,242,0.5)];
+    background:
+      linear-gradient(180deg, #4472FA 0%, #2B59F2 100%) padding-box,
+      conic-gradient(from var(--gk-ray-angle), rgba(255,255,255,0.15) 0deg, #93C5FD 55deg, #FFFFFF 75deg, #93C5FD 95deg, rgba(255,255,255,0.15) 160deg, rgba(255,255,255,0.15) 360deg) border-box;
+  }
+
+  .gk-btn-primary:hover,
+  .gk-btn-primary:focus-visible {
+    animation: gk-ray-spin 3.2s linear infinite;
+  }
+
+  /* Crimson Red Pill Button with Surrounding Light Ray Animation */
+  .gk-btn-pdf {
+    @apply relative min-h-[44px] rounded-full font-heading font-medium text-sm inline-flex items-center justify-center gap-2 transition-all duration-200 ease-in-out cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626] focus-visible:ring-offset-2 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none px-5 text-white border-2 border-transparent shadow-[0_6px_16px_-4px_rgba(220,38,38,0.35)] hover:-translate-y-0.5;
+    background:
+      linear-gradient(180deg, #EF4444 0%, #DC2626 100%) padding-box,
+      conic-gradient(from var(--gk-ray-angle), rgba(255,255,255,0.15) 0deg, #FCA5A5 55deg, #FFFFFF 75deg, #FCA5A5 95deg, rgba(255,255,255,0.15) 160deg, rgba(255,255,255,0.15) 360deg) border-box;
+  }
+
+  .gk-btn-pdf:hover,
+  .gk-btn-pdf:focus-visible {
+    animation: gk-ray-spin 3.6s linear infinite;
+  }
+
+  /* Emerald Green Pill Button with Surrounding Light Ray Animation */
+  .gk-btn-whatsapp {
+    @apply relative min-h-[44px] rounded-full font-heading font-medium text-sm inline-flex items-center justify-center gap-2 transition-all duration-200 ease-in-out cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] focus-visible:ring-offset-2 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none px-5 text-white border-2 border-transparent shadow-[0_6px_16px_-4px_rgba(22,163,74,0.35)] hover:-translate-y-0.5;
+    background:
+      linear-gradient(180deg, #22C55E 0%, #16A34A 100%) padding-box,
+      conic-gradient(from var(--gk-ray-angle), rgba(255,255,255,0.15) 0deg, #86EFAC 55deg, #FFFFFF 75deg, #86EFAC 95deg, rgba(255,255,255,0.15) 160deg, rgba(255,255,255,0.15) 360deg) border-box;
+  }
+
+  .gk-btn-whatsapp:hover,
+  .gk-btn-whatsapp:focus-visible {
+    animation: gk-ray-spin 3.6s linear infinite;
+  }
+
+  /* Clean White / Dark Surface Pill Button */
+  .gk-btn-secondary {
+    @apply min-h-[44px] rounded-full font-heading font-medium text-sm inline-flex items-center justify-center gap-2 transition-all duration-200 ease-in-out cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B66F5] focus-visible:ring-offset-2 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none px-5 bg-white dark:bg-[#2A2736] text-slate-700 dark:text-[#F4F3F8] border border-[#E2E8F0] dark:border-[#3D394C] shadow-[0_2px_8px_-2px_rgba(15,23,42,0.05)] hover:bg-slate-50 dark:hover:bg-[#333042] hover:border-slate-300 dark:hover:border-[#4D4860] hover:-translate-y-0.5;
+  }
+
+  /* Outline Cobalt Pill Button */
+  .gk-btn-outline-indigo {
+    @apply min-h-[44px] rounded-full font-heading font-medium text-sm inline-flex items-center justify-center gap-2 transition-all duration-200 ease-in-out cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B66F5] focus-visible:ring-offset-2 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none px-5 bg-white dark:bg-[#121118] text-[#2B59F2] dark:text-[#D4D2DF] border border-[#2B59F2]/35 dark:border-[#2E2B3A] hover:bg-[#EEF2FF] dark:hover:bg-[#201E29] hover:border-[#2B59F2] hover:-translate-y-0.5;
+  }
+
+  /* Audio Read-Aloud Pill Button */
+  .gk-btn-audio {
+    @apply min-h-[44px] min-w-[44px] rounded-full inline-flex items-center justify-center gap-2 transition-all duration-200 ease-in-out cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] focus-visible:ring-offset-2 active:scale-[0.96] bg-slate-50 dark:bg-[#201E29] text-slate-700 dark:text-[#D4D2DF] border border-slate-200 dark:border-[#2E2B3A] hover:bg-[#2563EB] dark:hover:bg-[#2A2736] hover:text-white hover:border-[#2563EB];
+  }
+}
+
+html.dark .gk-btn-primary {
+  background:
+    linear-gradient(180deg, #1E40AF 0%, #1E3A8A 100%) padding-box,
+    conic-gradient(from var(--gk-ray-angle), rgba(255,255,255,0.06) 0deg, #3B82F6 55deg, #93C5FD 75deg, #3B82F6 95deg, rgba(255,255,255,0.06) 160deg, rgba(255,255,255,0.06) 360deg) border-box;
+  color: #E2E8F0;
+}
+
+html.dark .gk-btn-pdf {
+  background:
+    linear-gradient(180deg, #991B1B 0%, #7F1D1D 100%) padding-box,
+    conic-gradient(from var(--gk-ray-angle), rgba(255,255,255,0.06) 0deg, #DC2626 55deg, #FCA5A5 75deg, #DC2626 95deg, rgba(255,255,255,0.06) 160deg, rgba(255,255,255,0.06) 360deg) border-box;
+  color: #FEE2E2;
+}
+
+html.dark .gk-btn-whatsapp {
+  background:
+    linear-gradient(180deg, #166534 0%, #14532D 100%) padding-box,
+    conic-gradient(from var(--gk-ray-angle), rgba(255,255,255,0.06) 0deg, #22C55E 55deg, #86EFAC 75deg, #22C55E 95deg, rgba(255,255,255,0.06) 160deg, rgba(255,255,255,0.06) 360deg) border-box;
+  color: #DCFCE7;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #CBD5E1;
+  border-radius: 9999px;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background-color: #2A2736;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.gk-ai-orb {
+  --color-one: #60a5fa;
+  --color-two: #1d4ed8;
+  --color-three: #3b82f680;
+  --color-four: #1e3a8a80;
+  --color-five: #93c5fd40;
+  --time-animation: 2s;
+  --size: 0.62;
+  position: relative;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  transform: scale(var(--size));
+  transform-origin: center;
+  box-shadow:
+    0 0 25px 0 var(--color-three),
+    0 20px 50px 0 var(--color-four);
+  animation: gkOrbColorize calc(var(--time-animation) * 3) ease-in-out infinite;
+}
+
+.gk-ai-orb::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border-top: solid 1px var(--color-one);
+  border-bottom: solid 1px var(--color-two);
+  background: linear-gradient(180deg, var(--color-five), var(--color-four));
+  box-shadow:
+    inset 0 10px 10px 0 var(--color-three),
+    inset 0 -10px 10px 0 var(--color-four);
+}
+
+.gk-ai-orb .box {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(
+    180deg,
+    var(--color-one) 30%,
+    var(--color-two) 70%
+  );
+  mask: url(#gk-ai-clipping);
+  -webkit-mask: url(#gk-ai-clipping);
+}
+
+.gk-ai-orb svg.gk-orb-svg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gk-ai-orb svg #gk-ai-clipping {
+  filter: contrast(15);
+  animation: gkOrbRoundness calc(var(--time-animation) / 2) linear infinite;
+}
+
+.gk-ai-orb svg #gk-ai-clipping polygon {
+  filter: blur(7px);
+}
+
+.gk-ai-orb svg #gk-ai-clipping polygon:nth-child(1) {
+  transform-origin: 75% 25%;
+  transform: rotate(90deg);
+}
+
+.gk-ai-orb svg #gk-ai-clipping polygon:nth-child(2) {
+  transform-origin: 50% 50%;
+  animation: gkOrbRotation var(--time-animation) linear infinite reverse;
+}
+
+.gk-ai-orb svg #gk-ai-clipping polygon:nth-child(3) {
+  transform-origin: 50% 60%;
+  animation: gkOrbRotation var(--time-animation) linear infinite;
+  animation-delay: calc(var(--time-animation) / -3);
+}
+
+.gk-ai-orb svg #gk-ai-clipping polygon:nth-child(4) {
+  transform-origin: 40% 40%;
+  animation: gkOrbRotation var(--time-animation) linear infinite reverse;
+}
+
+.gk-ai-orb svg #gk-ai-clipping polygon:nth-child(5) {
+  transform-origin: 40% 40%;
+  animation: gkOrbRotation var(--time-animation) linear infinite reverse;
+  animation-delay: calc(var(--time-animation) / -2);
+}
+
+.gk-ai-orb svg #gk-ai-clipping polygon:nth-child(6) {
+  transform-origin: 60% 40%;
+  animation: gkOrbRotation var(--time-animation) linear infinite;
+}
+
+.gk-ai-orb svg #gk-ai-clipping polygon:nth-child(7) {
+  transform-origin: 60% 40%;
+  animation: gkOrbRotation var(--time-animation) linear infinite;
+  animation-delay: calc(var(--time-animation) / -1.5);
+}
+
+@keyframes gkOrbRotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gkOrbRoundness {
+  0% {
+    filter: contrast(15);
+  }
+  20% {
+    filter: contrast(3);
+  }
+  40% {
+    filter: contrast(3);
+  }
+  60% {
+    filter: contrast(15);
+  }
+  100% {
+    filter: contrast(15);
+  }
+}
+
+@keyframes gkOrbColorize {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  20% {
+    filter: hue-rotate(-30deg);
+  }
+  40% {
+    filter: hue-rotate(-60deg);
+  }
+  60% {
+    filter: hue-rotate(-90deg);
+  }
+  80% {
+    filter: hue-rotate(-45deg);
+  }
+  100% {
+    filter: hue-rotate(0deg);
+  }
+}

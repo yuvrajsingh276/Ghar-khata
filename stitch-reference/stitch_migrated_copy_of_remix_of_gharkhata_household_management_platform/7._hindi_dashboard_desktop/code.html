@@ -1,0 +1,697 @@
+<!DOCTYPE html><html lang="hi"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<meta content="web_dashboard" name="shell-type">
+<title>घरखाता — स्मार्ट परिवार वॉल्ट</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans Devanagari', 'Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Noto Sans Devanagari', 'Inter', sans-serif;
+    }
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background-color: #CBD5E1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="w-full min-h-[1024px] bg-gradient-to-b from-[#F6F4EF] to-[#EDE9E0] text-[#1B1C19] antialiased overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<div class="w-full max-w-[1280px] mx-auto min-h-[1024px] flex bg-[#F6F4EF] shadow-sm" id="mainLayoutContainer" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Sidebar -->
+<aside class="sticky top-0 h-[1024px] w-[220px] shrink-0 bg-[#0F1D3D] border-r border-[#1E2D54] flex flex-col justify-between py-5 px-3.5 z-30 overflow-y-auto" data-stitch-vh="h-[1024px]===h-screen">
+<div class="flex flex-col space-y-6">
+<!-- App Brand -->
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-[10px] bg-[#1E3A8A] border border-white/20 flex items-center justify-center font-bold text-white text-base shadow-sm shrink-0">
+  GK
+</div>
+<div>
+<div class="font-heading font-bold text-lg text-white tracking-tight leading-none">घरखाता</div>
+<div class="text-[13px] text-gray-300 font-medium mt-1">स्मार्ट परिवार वॉल्ट</div>
+</div>
+</div>
+<!-- Family Vault Code Panel -->
+<div class="p-3.5 rounded-[10px] bg-[#162550] border border-white/10 shadow-inner">
+<div class="text-xs uppercase font-bold text-gray-300 tracking-wider">परिवार वॉल्ट कोड</div>
+<div class="text-sm font-bold text-white tracking-wide mt-1 flex items-center justify-between">
+<span class="tabular-nums">#GHAR-48210</span>
+<span class="px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-emerald-300 text-xs font-bold border border-emerald-400/30">सक्रिय</span>
+</div>
+<div class="text-[13px] text-gray-300 mt-1.5 leading-snug">बिना लॉगिन साझा परिवार वॉल्ट</div>
+</div>
+<!-- Navigation -->
+<nav aria-label="मुख्य नेविगेशन" class="space-y-1.5">
+<button class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-white bg-white/10 border-l-[3px] border-emerald-400 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" type="button">
+<svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="font-heading font-semibold text-white">डैशबोर्ड</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-gray-300 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" type="button">
+<svg class="w-5 h-5 text-blue-300 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="12" cy="13" r="3"></circle>
+</svg>
+<span class="font-heading font-medium text-white">नया बिल स्कैन करें</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-gray-300 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" type="button">
+<svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="font-heading font-medium text-white">सभी रिकॉर्ड</span>
+</button>
+<button class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-[10px] text-sm font-medium text-gray-300 hover:text-white hover:bg-white/10 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" onclick="shareFamilyLink()" type="button">
+<svg class="w-5 h-5 text-gray-400 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="font-heading font-medium text-white">परिवार लिंक शेयर करें</span>
+</button>
+</nav>
+</div>
+<!-- Sidebar Footer -->
+<div class="pt-3">
+<div class="p-3.5 rounded-[10px] bg-white/5 border border-white/10 text-center">
+<div class="text-sm font-semibold text-white">परिवार वॉल्ट</div>
+<div class="text-xs text-gray-300 mt-0.5 tabular-nums">#GHAR-48210</div>
+<div class="text-xs text-emerald-400 mt-1.5 flex items-center justify-center gap-1.5 font-medium">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+<span>सभी सदस्य सिंक हैं</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Column -->
+<div class="flex-1 min-w-0 flex flex-col">
+<!-- Header -->
+<header class="sticky top-0 z-20 w-full bg-[#F6F4EF]/95 backdrop-blur-md border-b border-[#E2DFD7] px-6 py-3.5 flex items-center justify-between gap-4">
+<!-- Search Input -->
+<div class="flex-1 min-w-0 max-w-sm md:max-w-md">
+<div class="relative flex items-center">
+<svg class="w-5 h-5 text-gray-400 absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<input aria-label="बिल, पॉलिसी, उपकरण खोजें..." class="w-full h-10 pl-10 pr-4 text-sm bg-gray-50 rounded-[10px] border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:bg-white text-gray-800 placeholder-gray-400 transition-all" id="searchInput" placeholder="बिल, पॉलिसी, उपकरण खोजें..." type="text">
+</div>
+</div>
+<!-- Action Area -->
+<div class="flex items-center gap-3">
+<!-- Language Toggle ('हिं' toggled active) -->
+<button class="h-10 px-3 py-1.5 rounded-[10px] bg-white hover:bg-gray-50 text-xs font-semibold border border-gray-200 shadow-sm text-gray-700 whitespace-nowrap inline-flex items-center gap-1.5 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="toggleLanguage(&#39;en&#39;)" type="button" aria-label="भाषा बदलें"><span class="text-sm leading-none">🇮🇳</span><span class="font-bold text-[#1E3A8A]">हिं</span><span class="text-gray-300">/</span><span class="text-gray-500 hover:text-gray-900">EN</span></button>
+<!-- Share Family Link -->
+<button class="h-10 px-4 rounded-[10px] bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] text-sm font-bold border border-blue-200 transition-colors flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" onclick="shareFamilyLink()" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span>लिंक शेयर करें</span>
+</button>
+<!-- Notification Bell -->
+
+<!-- User Avatar Circle -->
+
+</div>
+</header>
+<!-- Main Content -->
+<main class="p-6 flex-1 w-full space-y-6">
+<!-- Top Bento Section -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+<!-- Hero Card (lg:col-span-7) -->
+<div class="lg:col-span-7 rounded-[14px] text-white relative overflow-hidden flex flex-col justify-between shadow-md p-5 md:p-6 gap-5" style="background: linear-gradient(135deg, rgb(30, 58, 138) 0%, rgb(30, 64, 175) 55%, rgb(37, 99, 235) 100%);">
+<div class="flex items-center justify-between gap-3">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-sm font-semibold tracking-wide">
+<span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+<span>सुप्रभात • परिवार वॉल्ट सक्रिय</span>
+</div>
+<span class="text-sm text-blue-200 font-normal">2 घंटे पहले अपडेट</span>
+</div>
+<div class="flex items-center gap-4 my-1">
+<div class="w-14 h-14 rounded-[12px] overflow-hidden shrink-0 border border-white/20 shadow-md bg-white/15 flex items-center justify-center">
+<svg class="w-6 h-6 text-emerald-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="min-w-0 space-y-1 flex-1">
+<div class="flex items-center gap-2.5 flex-wrap">
+<h1 class="text-[32px] leading-tight font-heading font-bold tracking-tight text-white">शर्मा परिवार वॉल्ट</h1>
+<span class="px-3 py-0.5 rounded-full bg-emerald-400/25 text-emerald-300 border border-emerald-400/30 text-xs font-bold">साझा • सिंक</span>
+</div>
+<p class="text-sm text-blue-100 font-medium">परिवार वॉल्ट ID: <strong class="text-white font-semibold tabular-nums">#GHAR-48210</strong></p>
+<p class="text-[13px] text-blue-200">बिना लॉगिन साझा आर्किटेक्चर • सभी सदस्य जुड़े • एन्क्रिप्टेड</p>
+</div>
+</div>
+<!-- Hero Metrics Bar -->
+<div class="grid grid-cols-3 gap-3 py-3 px-4 rounded-[12px] bg-white/10 backdrop-blur-sm border border-white/15 text-white">
+<div class="space-y-0.5">
+<span class="text-xs uppercase font-semibold text-blue-200 tracking-wider block">वॉल्ट रिकॉर्ड</span>
+<div class="text-base font-bold leading-tight tabular-nums">14 दस्तावेज़</div>
+</div>
+<div class="space-y-0.5 border-l border-white/15 pl-3">
+<span class="text-xs uppercase font-semibold text-blue-200 tracking-wider block">नवंबर खर्च</span>
+<div class="text-base font-bold leading-tight tabular-nums">₹16,680</div>
+</div>
+<div class="space-y-0.5 border-l border-white/15 pl-3">
+<span class="text-xs uppercase font-semibold text-blue-200 tracking-wider block">सुरक्षा स्तर</span>
+<div class="text-base font-bold leading-tight text-emerald-300 tabular-nums">94% सुरक्षित</div>
+</div>
+</div>
+<!-- Hero Bottom Bar -->
+<div class="flex items-center justify-between gap-4 border-t border-white/15 pt-3.5">
+<div class="flex items-center gap-3">
+<div class="flex -space-x-2.5 overflow-hidden py-0.5">
+<img alt="राजेश शर्मा" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow-sm" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML=&#39;&lt;div class=\&#39;w-9 h-9 rounded-full bg-blue-600 text-white text-xs font-semibold flex items-center justify-center border-2 border-white\&#39;&gt;RS&lt;/div&gt;&#39;;" src="https://lh3.googleusercontent.com/aida/ALJJyrD6excY3W2nvSulTEBiFGoJunxVB9jgySeibbZh48f6I-lfiWn2bxE7L0myZLwBrUkxbkVZqFpDDLUs4vI8H2OdGstEUgi_5utBq6PiP5XR7_m5Wl4qZum3GDAeX6yLlTYpFdhLgCm1svXsuv8UfatIw9k3PGaxfh0yoKHRdcD7glpE3kS0A1n_xEHIAiOvP5g4DPOtnaa6oJElGmp-W3X9ljXtnQf8JmFNhhMp4rSE">
+<img alt="प्रिया शर्मा" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow-sm" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML=&#39;&lt;div class=\&#39;w-9 h-9 rounded-full bg-indigo-600 text-white text-xs font-semibold flex items-center justify-center border-2 border-white\&#39;&gt;PS&lt;/div&gt;&#39;;" src="https://lh3.googleusercontent.com/aida/ALJJyrBU1GnrOqCv-9_NSHlXTuFriO-GJDu0J0lz8G_iJCdlVxUX9rq_ID1iDrn3TgqLIlQCeZP7WkhKYmISaoJiET5kAxHg0i9XOSSMN5njDdJNQ4aasgJAS-c-LpS_BNyYvZGFk7P09wjekblvvwCudu96grT92V6gZ76adOza4sJF5kx689OzVH7KiZf_mYvScR25s_K9rO2CYnW9m160MGaskwi5VJo5yFpZbXjVZsBd">
+<img alt="अनन्या शर्मा" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow-sm" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML=&#39;&lt;div class=\&#39;w-9 h-9 rounded-full bg-purple-600 text-white text-xs font-semibold flex items-center justify-center border-2 border-white\&#39;&gt;AS&lt;/div&gt;&#39;;" src="https://lh3.googleusercontent.com/aida/ALJJyrCQJB0ee40c1hIUnpt-r3vtY4B9xEDoXpU4e3OjeRCOpngMdWRYH84IxaZXNa9EemYI8R08yuy_emj9H9maZVMOzVGpzII013_UzZ808Y3wE2rD3_i9kKJ6zd_Pw5P4_vUPXHwCRPNTOMgEU38j6ezYeehvFPxjHcaLoCXN1Gzal-mJT_fGY2Fy-DkQm0XG05Lu30qpC-AozaM8vHxdGmq5yuiITuk6CRjfzklz1iO1">
+<img alt="दादाजी शर्मा" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow-sm" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML=&#39;&lt;div class=\&#39;w-9 h-9 rounded-full bg-emerald-600 text-white text-xs font-semibold flex items-center justify-center border-2 border-white\&#39;&gt;DS&lt;/div&gt;&#39;;" src="https://lh3.googleusercontent.com/aida/ALJJyrDUX5EO34vjLNdXl6LjVTdkdNIfMsNpTFUfBVYxr85NElpNDPJLGE4bKKT4Gi8lDHwQCdN_QQYQjU4dB6b6OgwG0uNOQ1jv0hVLtJuex_qFP5tC62e4849bCAI6qJJWv_LFTmUd9NpC6ojii3Ze5Nv3ObEaNTGtHIE7Y6a-leTX_ll0GA4N7XFO8yeP2fzb9xFSdtw5vCCS6VInfB6sVVLTSI8B-9L-nOVE7djws4_m">
+</div>
+<div class="leading-tight">
+<span class="text-sm font-semibold text-white block">4 सक्रिय परिवार सदस्य</span>
+<span class="text-[13px] text-blue-200">राजेश, प्रिया, अनन्या और दादाजी</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="h-11 px-5 rounded-[10px] bg-white text-[#1E3A8A] font-heading font-bold text-sm hover:bg-blue-50 transition-all flex items-center gap-2 shadow-lg hover:-translate-y-0.5 border border-white/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2" type="button">
+<svg class="w-5 h-5 text-[#1E3A8A] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke-linecap="round" stroke-linejoin="round"></path>
+<circle cx="12" cy="13" r="3"></circle>
+</svg>
+<span class="font-bold text-sm text-[#1E3A8A]">+ नया बिल स्कैन करें (AI)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Attention & Covered Stack (lg:col-span-5) -->
+<div class="lg:col-span-5 flex flex-col gap-4 h-full">
+<!-- Attention Items Card -->
+<div class="rounded-[14px] p-5 border border-red-200 bg-[#FEF2F2] flex flex-col justify-between shadow-xs transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20 flex-1">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-red-600"></span>
+</span>
+<span class="text-xs font-bold uppercase tracking-wider text-red-800">ध्यान देने योग्य</span>
+</div>
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 border border-red-200">⚠ ज़रूरी</span>
+</div>
+<div class="my-3">
+<div class="text-[32px] font-heading font-bold tabular-nums text-red-950 leading-tight">2 आइटम</div>
+<div class="text-sm text-red-800 font-medium mt-1">JVVNL बिल + HDFC बीमा</div>
+</div>
+<button class="inline-flex items-center gap-1.5 text-sm font-bold text-red-700 hover:text-red-900 transition-colors pt-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] cursor-pointer" onclick="reviewUrgentItems()" type="button">
+<span>अभी देखें</span>
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M14 5l7 7m0 0l-7 7m7-7H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+<!-- Covered Assets Card -->
+<div class="rounded-[14px] p-5 border border-emerald-200 bg-[#F0FDF4] flex flex-col justify-between shadow-xs transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20 flex-1">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold uppercase tracking-wider text-emerald-800">सुरक्षित संपत्ति</span>
+<span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">✓ सुरक्षित</span>
+</div>
+<div class="my-3">
+<div class="text-[32px] font-heading font-bold tabular-nums text-emerald-950 leading-tight">₹68,500</div>
+<div class="text-sm text-emerald-800 font-medium mt-1">उपकरण और वाहन</div>
+</div>
+<div class="text-sm text-emerald-800 font-semibold flex items-center gap-2 pt-1">
+<span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+<span class="tabular-nums">• 3 सक्रिय वारंटी</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Body Grid: Items Grid + AI Side Panel -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Section: Tabs + Cards (lg:col-span-8) -->
+<div class="lg:col-span-8 bg-white rounded-[14px] p-5 border border-[#E2E8F0] shadow-xs space-y-5 transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20">
+<!-- Filter Tabs & Sorting Header -->
+<div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2E8F0]">
+<div aria-label="आइटम फ़िल्टर" class="flex flex-wrap items-center gap-2" id="filterTabs" role="tablist">
+<button aria-selected="true" class="filter-btn px-3 py-1.5 rounded-[10px] bg-[#1E3A8A] text-white text-[13px] font-heading font-medium shadow-xs transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" onclick="setFilter(&#39;all&#39;, this)" role="tab" type="button">सभी आइटम (4)</button>
+<button aria-selected="false" class="filter-btn px-3 py-1.5 rounded-[10px] bg-gray-100 hover:bg-gray-200 text-gray-800 text-[13px] font-heading font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" onclick="setFilter(&#39;warranty&#39;, this)" role="tab" type="button">वारंटी (2)</button>
+<button aria-selected="false" class="filter-btn px-3 py-1.5 rounded-[10px] bg-gray-100 hover:bg-gray-200 text-gray-800 text-[13px] font-heading font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" onclick="setFilter(&#39;bill&#39;, this)" role="tab" type="button">बिल और उपयोगिता (1)</button>
+<button aria-selected="false" class="filter-btn px-3 py-1.5 rounded-[10px] bg-gray-100 hover:bg-gray-200 text-gray-800 text-[13px] font-heading font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" onclick="setFilter(&#39;insurance&#39;, this)" role="tab" type="button">बीमा (1)</button>
+<button aria-selected="false" class="filter-btn px-3 py-1.5 rounded-[10px] bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[13px] font-heading font-medium transition-colors shrink-0 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" onclick="setFilter(&#39;urgent&#39;, this)" role="tab" type="button"><span>⚠️</span><span>ज़रूरी (2)</span></button>
+</div>
+<!-- Sorting Dropdown -->
+<div class="flex items-center gap-2.5 shrink-0">
+<label class="text-sm text-gray-600 font-semibold" for="sortDropdown">क्रमबद्ध:</label>
+<select class="h-9 px-3 rounded-[10px] bg-gray-50 border border-gray-200 text-sm font-semibold text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] cursor-pointer" id="sortDropdown">
+<option value="urgency">प्राथमिकता</option>
+<option value="name">नाम</option>
+</select>
+</div>
+</div>
+<!-- Cards Grid (Clean 2x2 grid on md & lg) -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="cardsGrid">
+<!-- Card 1: JVVNL Utility Bill -->
+<div class="item-card bg-white rounded-[14px] p-5 border border-gray-200 shadow-sm flex flex-col justify-between gap-4 transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20" data-title="JVVNL बिजली बिल" data-type="bill" data-urgency-rank="1" data-urgent="true">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-[10px] bg-red-100 text-[#991B1B] flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<span class="text-xs font-semibold text-gray-600 block uppercase tracking-wider">उपयोगिता बिल</span>
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-xs font-bold mt-0.5 inline-block bg-red-100 text-red-800 border border-red-200">
+                        ⚠ बकाया
+                      </span>
+</div>
+</div>
+<!-- Strictly ICON-ONLY speaker button -->
+<button aria-label="विवरण सुनें" class="audio-listen-btn w-10 h-10 rounded-[10px] bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="speakCard(&#39;JVVNL बिजली बिल राशि चौबीस सौ अस्सी रुपये बकाया है।&#39;)" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24">
+<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+</svg>
+</button>
+</div>
+<div>
+<h3 class="text-base font-heading font-bold text-gray-900 leading-snug">JVVNL बिजली बिल</h3>
+<p class="text-base font-bold text-gray-900 mt-1 tabular-nums">राशि: ₹2,480</p>
+<p class="text-xs text-gray-600 mt-0.5 font-medium tabular-nums">उपभोक्ता नं: 2109-8834-0192</p>
+</div>
+</div>
+<div class="pt-3.5 border-t border-gray-200 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<span class="text-[11px] text-gray-500 uppercase block font-bold">अंतिम तिथि</span>
+<span class="text-sm font-bold text-red-800 tabular-nums">12 नव 2026</span>
+</div>
+<button class="h-11 px-4 rounded-[10px] bg-[#1E3A8A] text-white text-sm font-heading font-semibold hover:bg-blue-900 transition-colors shadow-sm flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2" onclick="markCardPaid(this, &#39;भुगतान पूर्ण&#39;)" type="button">
+<span>भुगतान पूर्ण करें</span>
+</button>
+</div>
+</div>
+<!-- Card 2: HDFC Ergo Insurance -->
+<div class="item-card bg-white rounded-[14px] p-5 border border-gray-200 shadow-sm flex flex-col justify-between gap-4 transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20" data-title="HDFC Ergo वाहन बीमा" data-type="insurance" data-urgency-rank="2" data-urgent="true">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-[10px] bg-blue-100 text-[#1E3A8A] flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<span class="text-xs font-semibold text-gray-600 block uppercase tracking-wider">वाहन बीमा</span>
+<span class="card-status-badge px-2.5 py-0.5 rounded-full text-xs font-bold mt-0.5 inline-block bg-amber-50 text-amber-800 border border-amber-200">
+                        ⚠ आज समाप्त
+                      </span>
+</div>
+</div>
+<!-- Strictly ICON-ONLY speaker button -->
+<button aria-label="विवरण सुनें" class="audio-listen-btn w-10 h-10 rounded-[10px] bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="speakCard(&#39;एचडीएफसी एर्गो कार बीमा प्रीमियम चौदह हजार दो सौ रुपये आज समाप्त हो रहा है।&#39;)" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24">
+<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+</svg>
+</button>
+</div>
+<div>
+<h3 class="text-base font-heading font-bold text-gray-900 leading-snug">HDFC Ergo वाहन बीमा</h3>
+<p class="text-base font-bold text-gray-900 mt-1 tabular-nums">प्रीमियम: ₹14,200</p>
+<p class="text-xs text-gray-600 mt-0.5 font-medium">मारुति ब्रेज़ा • <span class="tabular-nums">#2309-8120</span></p>
+</div>
+</div>
+<div class="pt-3.5 border-t border-gray-200 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<span class="text-[11px] text-gray-500 uppercase block font-bold">अवस्था</span>
+<span class="text-sm font-bold text-amber-800">आज नवीनीकरण आवश्यक</span>
+</div>
+<button class="h-11 px-4 rounded-[10px] bg-[#1E3A8A] text-white text-sm font-heading font-semibold hover:bg-blue-900 transition-colors shadow-sm flex items-center justify-center shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2" onclick="markCardPaid(this, &#39;नवीनीकृत&#39;)" type="button">
+<span>आज नवीनीकरण करें</span>
+</button>
+</div>
+</div>
+<!-- Card 3: Kent RO Purifier -->
+<div class="item-card bg-white rounded-[14px] p-5 border border-gray-200 shadow-sm flex flex-col justify-between gap-4 transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20" data-title="Kent Grand+ RO प्यूरीफायर" data-type="warranty" data-urgency-rank="3" data-urgent="false">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-[10px] bg-emerald-100 text-[#065F46] flex items-center justify-center shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<span class="text-xs font-semibold text-gray-600 block uppercase tracking-wider">वाटर प्यूरीफायर</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-bold mt-0.5 inline-block bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        ✓ सक्रिय / सुरक्षित
+                      </span>
+</div>
+</div>
+<!-- Strictly ICON-ONLY speaker button -->
+<button aria-label="विवरण सुनें" class="audio-listen-btn w-10 h-10 rounded-[10px] bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="speakCard(&#39;केंट ग्रांड प्लस आर ओ की वारंटी पंद्रह जुलाई 2027 तक सक्रिय है।&#39;)" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24">
+<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+</svg>
+</button>
+</div>
+<div>
+<h3 class="text-base font-heading font-bold text-gray-900 leading-snug">Kent Grand+ RO प्यूरीफायर</h3>
+<p class="text-sm text-gray-900 mt-1 font-medium">वारंटी समाप्ति: <strong class="font-bold text-gray-900 tabular-nums">#GHAR-48210</strong></p>
+<p class="text-xs text-gray-600 mt-0.5">Croma जयपुर • <span class="tabular-nums">इनवॉइस: CR-88219</span></p>
+</div>
+</div>
+<div class="pt-3.5 border-t border-gray-200 flex items-center justify-between gap-2">
+<button class="h-11 px-3.5 rounded-[10px] border-2 border-[#1E3A8A] text-[#1E3A8A] text-sm font-heading font-semibold hover:bg-blue-50 transition-colors flex items-center justify-center cursor-pointer flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" type="button">
+<span>सेवा कॉल</span>
+</button>
+<button class="h-11 px-3.5 rounded-[10px] bg-gray-100 hover:bg-gray-200 text-gray-900 text-sm font-heading font-semibold transition-colors flex items-center justify-center cursor-pointer flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" type="button">
+<span>चालान PDF</span>
+</button>
+</div>
+</div>
+<!-- Card 4: LG Washing Machine -->
+<div class="item-card bg-white rounded-[14px] p-5 border border-gray-200 shadow-sm flex flex-col justify-between gap-4 transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20" data-title="LG वाशिंग मशीन" data-type="warranty" data-urgency-rank="3" data-urgent="false">
+<div class="space-y-3">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-[10px] bg-gray-100 text-gray-800 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5 text-gray-800" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<rect height="20" rx="3" stroke-linecap="round" stroke-linejoin="round" width="16" x="4" y="2"></rect>
+<circle cx="12" cy="13" r="5" stroke-linecap="round" stroke-linejoin="round"></circle>
+<circle cx="12" cy="13" r="2" stroke-linecap="round" stroke-linejoin="round"></circle>
+<circle cx="8" cy="6" fill="currentColor" r="1"></circle>
+<line stroke-linecap="round" x1="12" x2="16" y1="6" y2="6"></line>
+</svg>
+</div>
+<div>
+<span class="text-xs font-semibold text-gray-600 block uppercase tracking-wider">घरेलू उपकरण</span>
+<span class="px-2.5 py-0.5 rounded-full text-xs font-bold mt-0.5 inline-block bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        ✓ मोटर सुरक्षित
+                      </span>
+</div>
+</div>
+<!-- Strictly ICON-ONLY speaker button -->
+<button aria-label="विवरण सुनें" class="audio-listen-btn w-10 h-10 rounded-[10px] bg-blue-50 hover:bg-blue-100 text-[#1E3A8A] border border-blue-200 flex items-center justify-center shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="speakCard(&#39;एल जी वाशिंग मशीन मोटर की वारंटी 2034 तक सक्रिय है।&#39;)" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewBox="0 0 24 24">
+<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+</svg>
+</button>
+</div>
+<div>
+<h3 class="text-base font-heading font-bold text-gray-900 leading-snug">LG वाशिंग मशीन</h3>
+<p class="text-sm text-gray-900 mt-1 font-medium">मोटर वारंटी: <strong class="text-emerald-800 font-bold tabular-nums">#GHAR-48210</strong></p>
+<p class="text-xs text-gray-600 mt-0.5">व्यापक वारंटी समाप्त • <span class="tabular-nums">FHM1208ZDL</span></p>
+</div>
+</div>
+<div class="pt-3.5 border-t border-gray-200 flex items-center justify-between gap-2">
+<button class="h-11 px-3.5 rounded-[10px] border-2 border-[#1E3A8A] text-[#1E3A8A] text-sm font-heading font-semibold hover:bg-blue-50 transition-colors flex items-center justify-center cursor-pointer flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" type="button">
+<span>LG केयर कॉल</span>
+</button>
+<button class="h-11 px-3.5 rounded-[10px] bg-gray-100 hover:bg-gray-200 text-gray-900 text-sm font-heading font-semibold transition-colors flex items-center justify-center cursor-pointer flex-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" type="button">
+<span>चालान PDF</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Section: AI Assistant & Recent Activity (lg:col-span-4) -->
+<div class="lg:col-span-4 space-y-4 w-full">
+<!-- GharKhata AI Panel -->
+<div class="bg-white rounded-[14px] p-5 border border-[#E2E8F0] shadow-xs space-y-3.5 relative overflow-hidden transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20">
+<!-- Brand indigo accent top line -->
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#1E3A8A] via-blue-600 to-[#1E3A8A]"></div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-[10px] bg-blue-100 text-[#1E3A8A] flex items-center justify-center shadow-xs">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<h3 class="text-base font-heading font-bold text-gray-900">घरखाता AI</h3>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1E3A8A] border border-blue-200 text-xs font-bold">स्मार्ट AI</span>
+</div>
+<p class="text-sm text-gray-600 leading-relaxed">घरेलू बिलों, वारंटी और रसीदों से जुड़े सभी सवालों के तुरंत जवाब।</p>
+<!-- AI Input Box -->
+<div class="relative flex items-center">
+<input aria-label="घरखाता AI से पूछें" class="w-full h-11 pl-3.5 pr-20 rounded-[10px] bg-gray-50 border border-gray-200 text-sm text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] focus:bg-white" id="aiInput" onkeydown="if(event.key === &#39;Enter&#39;) handleAiQuery();" placeholder="जैसे: बिजली बिल कब तक भरना है?" type="text">
+<div class="absolute right-1.5 flex items-center gap-1.5">
+<button aria-label="आवाज़ से पूछें" class="w-8 h-8 rounded-[10px] text-gray-400 hover:text-gray-700 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] cursor-pointer" type="button">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="सेंड करें" class="w-8 h-8 rounded-[10px] bg-[#1E3A8A] text-white flex items-center justify-center hover:bg-blue-900 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer" onclick="handleAiQuery()" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M5 10l7-7m0 0l7 7m-7-7v18" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Dynamic AI Response Box -->
+<div class="hidden rounded-[10px] bg-blue-50 border border-blue-200 p-3.5 text-sm text-[#1E3A8A] leading-relaxed font-medium" id="aiResponseBox"></div>
+<!-- Suggested Quick Chips (Uniform rounded-[10px]) -->
+<div class="flex flex-wrap gap-2 pt-1">
+<button class="rounded-[10px] px-3.5 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="populateAiPrompt(&#39;बिजली बिल कब तक भरना है?&#39;)" type="button">
+  बिजली बिल कब तक भरना है?
+</button>
+<button class="rounded-[10px] px-3.5 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="populateAiPrompt(&#39;कार बीमा पॉलिसी देखें&#39;)" type="button">
+  कार बीमा पॉलिसी देखें
+</button>
+<button class="rounded-[10px] px-3.5 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A]" onclick="populateAiPrompt(&#39;RO सर्विस की तारीख&#39;)" type="button">
+  RO सर्विस की तारीख
+</button>
+</div>
+</div>
+<!-- Recent Activity Card -->
+<div class="bg-white rounded-[14px] p-5 border border-[#E2E8F0] shadow-xs space-y-3.5 transition-all duration-200 hover:shadow-md hover:border-[#1E3A8A]/20">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-gray-700 uppercase tracking-wider">हाल की गतिविधि</span>
+<svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div class="space-y-3 text-sm text-gray-600">
+<div class="flex items-start gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-blue-600 mt-1 shrink-0"></span>
+<div><strong class="text-gray-900 font-bold">केंट RO चालान</strong> घरेलू रिकॉर्ड में सिंक हुआ • आज, 10:45 am</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-red-500 mt-1 shrink-0"></span>
+<div><strong class="text-gray-900 font-bold">JVVNL बिल</strong> अंतिम तिथि अलर्ट जारी • कल</div>
+</div>
+<div class="flex items-start gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-600 mt-1 shrink-0"></span>
+<div><strong class="text-gray-900 font-bold">परिवार सदस्य</strong> ने वारंटी कार्ड देखा • 3 दिन पहले</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+<!-- Shared Link Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none" id="toastNotification">
+<div class="bg-gray-900 text-white px-4 py-3 rounded-[10px] shadow-lg flex items-center gap-3 border border-gray-700 text-sm font-medium">
+<svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span id="toastMessage">वॉल्ट लिंक #GHAR-48210 क्लिपबोर्ड पर कॉपी हो गया!</span>
+</div>
+</div>
+<!-- JavaScript Functionality -->
+<script>
+    let activeFilter = 'all';
+    const cards = document.querySelectorAll('.item-card');
+    const searchInput = document.getElementById('searchInput');
+    const sortDropdown = document.getElementById('sortDropdown');
+
+    // Toast handler
+    function showToast(message) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      if (toast && toastMsg) {
+        toastMsg.textContent = message;
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+          toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 2800);
+      }
+    }
+
+    function shareFamilyLink() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(window.location.origin + '/vault/GHAR-4821').catch(() => {});
+      }
+      showToast('वॉल्ट लिंक #GHAR-4821 क्लिपबोर्ड पर कॉपी हो गया!');
+    }
+
+    function toggleLanguage(lang) {
+      if (lang === 'en') {
+        showToast('अंग्रेज़ी संस्करण पर स्विच किया जा रहा है...');
+      }
+    }
+
+    // Filter handling
+    function setFilter(type, btn) {
+      activeFilter = type;
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.setAttribute('aria-selected', 'false');
+        if (b.textContent.includes('ज़रूरी') || b.textContent.includes('Urgent')) {
+          b.className = 'filter-btn px-3 py-1.5 rounded-[10px] bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[13px] font-heading font-medium transition-colors shrink-0 flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer';
+        } else {
+          b.className = 'filter-btn px-3 py-1.5 rounded-[10px] bg-gray-100 hover:bg-gray-200 text-gray-800 text-[13px] font-heading font-medium transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer';
+        }
+      });
+
+      btn.setAttribute('aria-selected', 'true');
+      btn.className = 'filter-btn px-3 py-1.5 rounded-[10px] bg-[#1E3A8A] text-white text-[13px] font-heading font-medium shadow-xs transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E3A8A] focus-visible:ring-offset-2 cursor-pointer';
+      applyFiltersAndSearch();
+    }
+
+    // Wire Review Now button in Attention Items Card
+    function reviewUrgentItems() {
+      const urgentBtn = Array.from(document.querySelectorAll('.filter-btn')).find(b => b.textContent.includes('ज़रूरी'));
+      if (urgentBtn) {
+        setFilter('urgent', urgentBtn);
+      }
+      const grid = document.getElementById('cardsGrid');
+      if (grid) {
+        grid.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    // Unified Card Filtering + Search
+    function applyFiltersAndSearch() {
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      cards.forEach(card => {
+        const titleMatch = !query || card.dataset.title.toLowerCase().includes(query);
+        let categoryMatch = false;
+
+        if (activeFilter === 'all') {
+          categoryMatch = true;
+        } else if (activeFilter === 'urgent') {
+          categoryMatch = card.dataset.urgent === 'true';
+        } else {
+          categoryMatch = card.dataset.type === activeFilter;
+        }
+
+        if (titleMatch && categoryMatch) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFiltersAndSearch);
+    }
+
+    // Sort Dropdown Functionality
+    if (sortDropdown) {
+      sortDropdown.addEventListener('change', () => {
+        const grid = document.getElementById('cardsGrid');
+        const cardArray = Array.from(cards);
+        const sortVal = sortDropdown.value;
+
+        cardArray.sort((a, b) => {
+          if (sortVal === 'urgency') {
+            const rankA = parseInt(a.dataset.urgencyRank || '99', 10);
+            const rankB = parseInt(b.dataset.urgencyRank || '99', 10);
+            return rankA - rankB;
+          } else if (sortVal === 'name') {
+            return a.dataset.title.localeCompare(b.dataset.title);
+          }
+          return 0;
+        });
+
+        cardArray.forEach(c => grid.appendChild(c));
+      });
+    }
+
+    // Mark as paid handler
+    function markCardPaid(btn, text) {
+      const card = btn.closest('.item-card');
+      const badge = card.querySelector('.card-status-badge');
+      if (badge) {
+        badge.textContent = '✓ ' + text;
+        badge.className = 'card-status-badge px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold mt-0.5 inline-block';
+      }
+      btn.textContent = '✓ ' + text;
+      btn.disabled = true;
+      btn.className = 'h-11 px-4 rounded-[10px] bg-gray-100 text-gray-500 text-sm font-heading font-semibold cursor-default';
+    }
+
+    // Speech handler
+    function speakCard(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'hi-IN';
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    // AI Query handler
+    function populateAiPrompt(text) {
+      const input = document.getElementById('aiInput');
+      if (input) {
+        input.value = text;
+        handleAiQuery();
+      }
+    }
+
+    function handleAiQuery() {
+      const input = document.getElementById('aiInput');
+      const resBox = document.getElementById('aiResponseBox');
+      const val = input.value.trim().toLowerCase();
+      if (!val) return;
+
+      resBox.classList.remove('hidden');
+      if (val.includes('बिजली') || val.includes('बिल') || val.includes('bill')) {
+        resBox.textContent = 'JVVNL बिजली बिल ₹2,480 का 12 नवंबर 2026 तक देय था। उपभोक्ता क्रमांक: 2109-8834-0192.';
+      } else if (val.includes('बीमा') || val.includes('कार') || val.includes('insurance')) {
+        resBox.textContent = 'HDFC Ergo कार बीमा (#2309-8120) मारुति ब्रेज़ा के लिए आज, 25 नव 2026 को समाप्त हो रहा है। प्रीमियम: ₹14,200.';
+      } else if (val.includes('ro') || val.includes('वाटर') || val.includes('पानी')) {
+        resBox.textContent = 'Kent Grand+ RO प्यूरीफायर सुरक्षित है एवं 15 जुलाई 2027 तक वारंटी में कवर्ड है (खरीद: Croma जयपुर).';
+      } else {
+        resBox.textContent = 'LG वाशिंग मशीन की मानक वारंटी समाप्त हो चुकी है, परंतु डायरेक्ट ड्राइव मोटर 2034 तक सुरक्षित है।';
+      }
+    }
+  </script>
+
+
+
+
+
+
+
+
+</body></html>

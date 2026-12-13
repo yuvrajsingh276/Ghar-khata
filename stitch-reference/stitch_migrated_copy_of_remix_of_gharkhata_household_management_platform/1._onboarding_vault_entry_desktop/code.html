@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>GharKhata — First-Time Onboarding / Vault Entry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    svg {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-[#F6F4EF] to-[#EDE9E0] min-h-[1024px] text-[#1B1C19] antialiased font-sans flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<!-- Main Responsive Container -->
+<div class="max-w-[1280px] w-full mx-auto px-8 py-8 flex flex-col flex-1 justify-between">
+<!-- Top Header Bar -->
+<header class="flex items-center justify-between mb-10 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-[10px] bg-[#1E3A8A] text-white font-bold flex items-center justify-center text-lg shadow-sm select-none">
+          GK
+        </div>
+<div class="flex items-center gap-2 flex-wrap">
+<span class="text-xl font-bold text-[#1E3A8A] tracking-tight font-heading">GharKhata</span>
+<span class="text-sm text-gray-500 font-medium">• Smart Family Vault</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5"><button class="whitespace-nowrap inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-gray-200 bg-white text-sm font-medium text-gray-700 shadow-xs hover:bg-gray-50 transition-colors cursor-pointer" type="button"><span class="text-xs select-none">🇮🇳</span><span>EN / हिं</span></button><button class="border border-blue-200 hover:border-blue-400 bg-white text-blue-900 font-medium px-3.5 py-1.5 rounded-lg text-sm flex items-center gap-2 shadow-xs transition-colors cursor-pointer" type="button"><svg class="w-4 h-4 text-blue-900 shrink-0" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="16"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"></line><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"></line></svg><span>Share Link</span></button></div>
+</header>
+<!-- Centered Onboarding Hero & Entry Cards -->
+<main class="w-full my-auto flex flex-col items-center">
+<div class="max-w-[960px] mx-auto text-center w-full">
+<!-- Zero Login Pill Tag -->
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 text-[#1E3A8A] border border-blue-200 text-xs font-bold tracking-wide shadow-xs">
+<svg class="w-3.5 h-3.5 text-[#1E3A8A] shrink-0" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" viewBox="0 0 24 24" width="14">
+<polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+<span>Zero-Login • Private Family Vault</span>
+</div>
+<!-- Headline & Subtitle -->
+<h1 class="text-[36px] md:text-[42px] font-bold tracking-tight text-gray-900 mt-4 leading-tight font-heading">
+          Your Family&#39;s Bills, Warranties &amp; Policies in One Place
+        </h1>
+<p class="text-base text-gray-600 mt-3 max-w-[680px] mx-auto leading-relaxed">No passwords or OTPs needed. Start your shared household vault or join instantly with a 5-character Family Code.</p>
+<!-- Two Side-by-Side Vault Entry Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10 text-left items-stretch">
+<!-- Option A: Create New Family Vault -->
+<div class="rounded-[14px] bg-white p-7 border border-[#E2E8F0] shadow-sm relative overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow h-full">
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-[#1E3A8A]"></div>
+<div>
+<div class="inline-flex items-center gap-1.5 rounded-full bg-blue-50 text-[#1E3A8A] text-xs font-bold px-3 py-1 w-fit mb-3 border border-blue-100">
+<span>★ RECOMMENDED FOR FAMILIES</span>
+</div>
+<h2 class="text-2xl font-bold text-gray-900 font-heading">Create New Family Vault</h2>
+<p class="text-sm text-gray-500 mb-5 mt-1">Get an instant 5-character code to share with parents, spouse, or kids.</p>
+<!-- Form Field -->
+<div class="mt-4">
+<label class="text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1.5 block" for="family-name">
+                  Family Name (Optional)
+                </label>
+<input class="h-12 w-full rounded-[12px] border border-gray-200 bg-gray-50 px-4 text-sm font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] text-gray-900 transition-all placeholder:text-gray-400" id="family-name" placeholder="e.g. Sharma Family Vault" type="text">
+</div>
+<!-- Preview Box -->
+<div class="rounded-[12px] bg-[#F6F4EF] p-4 flex items-center justify-between border border-gray-200/80 my-5">
+<div>
+<span class="text-xs text-gray-500 font-medium block">Allocated Code Preview</span>
+<span class="text-xl font-bold tabular-nums tracking-wider text-[#1E3A8A]" id="preview-code">#GHAR-48210</span>
+</div>
+<button class="h-9 px-3 rounded-[10px] bg-white border border-gray-200 text-xs font-semibold text-gray-700 flex items-center gap-1.5 hover:bg-gray-50 shadow-xs transition-colors cursor-pointer" id="btn-regenerate" title="Generate alternate code" type="button">
+<svg class="w-3.5 h-3.5 text-gray-600 shrink-0" fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="14">
+<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+<path d="M3 3v5h5"></path>
+<path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+<path d="M16 16h5v5"></path>
+</svg>
+<span>Regenerate</span>
+</button>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="min-h-[48px] w-full rounded-[10px] bg-[#1E3A8A] text-white font-bold flex items-center justify-center gap-2 hover:bg-[#162a63] transition shadow-sm cursor-pointer mt-2" type="button">
+<span>+ Create New Family Vault</span>
+</button>
+</div>
+<!-- Option B: Have a Family Code? -->
+<div class="rounded-[14px] bg-white p-7 border border-[#E2E8F0] shadow-sm flex flex-col justify-between hover:shadow-md transition-shadow h-full">
+<div>
+<div class="w-10 h-10 rounded-[10px] bg-gray-100 flex items-center justify-center text-gray-700 mb-3">
+<svg class="w-5 h-5 text-gray-700 shrink-0" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20">
+<path d="M21 2l-2 2m-1.5 1.5L16 7l-1.5-1.5m-3 3L8.5 7A5.5 5.5 0 1 0 3 12.5a5.48 5.48 0 0 0 4-1.74l8.26 8.24 3-3-1.5-1.5 2-2z"></path>
+</svg>
+</div>
+<h2 class="text-2xl font-bold text-gray-900 font-heading">Have a Family Code?</h2>
+<p class="text-sm text-gray-500 mb-5 mt-1">Already invited by a family member? Enter your 5-character code to open shared records.</p>
+<!-- Code Input Container -->
+<div class="rounded-[12px] bg-[#F6F4EF] p-5 border border-gray-200/80 my-5 space-y-2">
+<label class="text-xs font-semibold text-gray-600 block text-center" for="vault-code-input">Enter 5-Character Family Key</label>
+<div class="flex items-center gap-2">
+<div class="h-12 px-4 rounded-[10px] bg-gray-200/80 text-[#1E3A8A] font-bold text-base flex items-center justify-center tracking-wider shrink-0 select-none">
+                    GHAR-
+                  </div>
+<input class="h-12 w-full rounded-[10px] bg-white border border-gray-300 text-center font-bold text-xl tracking-[0.4em] text-gray-900 uppercase focus:outline-none focus:ring-2 focus:ring-[#1E3A8A] transition-all placeholder:text-gray-300 placeholder:tracking-[0.3em]" id="vault-code-input" maxlength="5" placeholder="_____" type="text">
+</div>
+<p class="text-xs text-gray-500 text-center mt-2" id="vault-helper-text">
+                  Ask any family member from their dashboard for their code.
+                </p>
+</div>
+</div>
+<!-- Outline CTA -->
+<button class="min-h-[48px] w-full rounded-[10px] border-2 border-[#1E3A8A] text-[#1E3A8A] font-bold flex items-center justify-center gap-2 hover:bg-blue-50 transition cursor-pointer mt-2" type="button">
+<span>Open Vault →</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bottom Trust Strip -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-10 max-w-[960px] mx-auto w-full">
+<!-- Trust Card 1 -->
+<div class="rounded-[14px] bg-white/90 backdrop-blur-sm p-4 border border-[#E2E8F0] shadow-xs flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5 text-[#1E3A8A] shrink-0" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20">
+<rect height="11" rx="2" ry="2" width="18" x="3" y="11"></rect>
+<path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+</svg>
+</div>
+<div>
+<span class="text-sm font-bold text-gray-900 block font-heading">No Passwords</span>
+<span class="text-xs text-gray-500 block">Zero login friction for elders &amp; kids</span>
+</div>
+</div>
+<!-- Trust Card 2 -->
+<div class="rounded-[14px] bg-white/90 backdrop-blur-sm p-4 border border-[#E2E8F0] shadow-xs flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5 text-[#1E3A8A] shrink-0" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20">
+<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+<path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+<path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+</svg>
+</div>
+<div>
+<span class="text-sm font-bold text-gray-900 block font-heading">Elder Audio Voice</span>
+<span class="text-xs text-gray-500 block">Hindi &amp; English read-aloud support</span>
+</div>
+</div>
+<!-- Trust Card 3 -->
+<div class="rounded-[14px] bg-white/90 backdrop-blur-sm p-4 border border-[#E2E8F0] shadow-xs flex items-center gap-3.5">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+<svg class="w-5 h-5 text-[#1E3A8A] shrink-0" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="20">
+<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+<path d="M3 3v5h5"></path>
+<path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+<path d="M16 16h5v5"></path>
+</svg>
+</div>
+<div>
+<span class="text-sm font-bold text-gray-900 block font-heading">Instant Family Sync</span>
+<span class="text-xs text-gray-500 block">All devices updated in real time</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Notice -->
+<footer class="mt-8 text-center text-xs text-gray-400">
+      Private and encrypted on device storage • GharKhata Vault System
+    </footer>
+</div>
+<script>
+    (function () {
+      const regenBtn = document.getElementById('btn-regenerate');
+      const previewCode = document.getElementById('preview-code');
+      const codeInput = document.getElementById('vault-code-input');
+      const helperText = document.getElementById('vault-helper-text');
+
+      if (regenBtn && previewCode) {
+        regenBtn.addEventListener('click', function () {
+          const randomCode = Math.floor(1000 + Math.random() * 9000);
+          previewCode.textContent = '#GHAR-' + randomCode;
+        });
+      }
+
+      if (codeInput && helperText) {
+        codeInput.addEventListener('input', function (e) {
+          const val = e.target.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 4);
+          e.target.value = val;
+          if (val.length === 4) {
+            helperText.textContent = 'Ready to open shared vault #GHAR-' + val;
+            helperText.classList.remove('text-gray-500');
+            helperText.classList.add('text-[#1E3A8A]', 'font-semibold');
+          } else {
+            helperText.textContent = 'Ask any family member from their dashboard for their code.';
+            helperText.classList.add('text-gray-500');
+            helperText.classList.remove('text-[#1E3A8A]', 'font-semibold');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+
+
+
+
+
+
+</body></html>
