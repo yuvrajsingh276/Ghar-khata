@@ -27,6 +27,7 @@ import SpecularButton from '../components/reactbits/SpecularButton';
 import { useVault } from '../context/VaultContext';
 import { isDailyExpenseRecord } from '../lib/expenseUtils';
 import { askGharKhataAI } from '../lib/gemini';
+import { getActiveMemberCount } from '../lib/supabase';
 
 type FilterTab = 'all' | 'warranties' | 'bills' | 'insurance' | 'urgent';
 type SortOption = 'urgency' | 'name' | 'amount';
@@ -164,7 +165,7 @@ export const DashboardPage: React.FC = () => {
     <div className="space-y-6">
       {/* 1. 3-CARD BENTO GRID (1 MAIN CARD + 2 MORE CARDS) */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch pt-1">
-        {/* CARD 1 (Main Card — Sharma Family Vault in Royal Indigo-Cobalt with Ambient Pixel Background) */}
+        {/* CARD 1 (Main Card — Family Vault in Royal Indigo-Cobalt with Ambient Pixel Background) */}
         <div
           className="lg:col-span-7 rounded-[22px] p-6 sm:p-7 flex flex-col justify-between min-h-[290px] text-white border border-white/15 shadow-[0_16px_38px_-10px_rgba(30,58,138,0.42)] relative overflow-hidden"
           style={{
@@ -218,7 +219,7 @@ export const DashboardPage: React.FC = () => {
               </div>
               <div>
                 <div className="text-xs font-bold text-white">
-                  {vault?.members_count || 1} {t.dashboard.activeMembers}
+                  {getActiveMemberCount(vaultCode)} {t.dashboard.activeMembers}
                 </div>
                 <div className="text-[11px] text-blue-100">{t.dashboard.membersNames}</div>
               </div>

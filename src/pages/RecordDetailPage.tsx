@@ -366,7 +366,7 @@ export const RecordDetailPage: React.FC = () => {
             ) : (
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-[#F4F3F8]">
                 <Folder className="w-4 h-4 text-[#1E3A8A] dark:text-[#93C5FD] shrink-0" />
-                <span>{record.physical_location || 'Almirah Blue File'}</span>
+                <span>{record.physical_location || 'Digital Vault'}</span>
               </div>
             )}
           </div>

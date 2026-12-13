@@ -71,6 +71,22 @@ function writeLocalActivities(vaultCode: string, logs: ActivityLog[]): void {
   }
 }
 
+export function getActiveMemberCount(vaultCode?: string | null): number {
+  if (!vaultCode) return 1;
+  try {
+    const raw = localStorage.getItem(`gharkhata_members_${vaultCode}`);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed.length;
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return 1;
+}
+
 export function normalizeVaultCode(input: string): string {
   const cleaned = input.trim().toUpperCase().replace(/^#/, '');
   if (cleaned.startsWith('GHAR-')) {
@@ -103,7 +119,7 @@ export async function createVault(
     vault_code: normalizedCode,
     family_name: familyName?.trim() || 'Family Audit',
     recovery_whatsapp: cleanedPhone.length >= 6 ? cleanedPhone : undefined,
-    members_count: 4,
+    members_count: 1,
     created_at: new Date().toISOString(),
   };
 
@@ -178,7 +194,7 @@ export async function lookupVaultByWhatsapp(phone: string): Promise<Vault | null
         vault_code: data.vault_code,
         family_name: data.family_name,
         recovery_whatsapp: data.recovery_whatsapp,
-        members_count: 4,
+        members_count: 1,
         created_at: '',
       };
     }

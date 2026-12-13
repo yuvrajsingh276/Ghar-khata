@@ -206,7 +206,7 @@ export const ScanBillPage: React.FC = () => {
         urgency_rank: isExpense ? 5 : form.category === 'bills' ? 2 : 3,
         consumer_or_policy_no: form.consumerNo.trim(),
         helpline_number: form.helpline.trim(),
-        physical_location: isExpense ? 'Digital Receipt' : form.notes.trim().slice(0, 80) || 'Almirah Blue File',
+        physical_location: isExpense ? 'Digital Receipt' : form.notes.trim().slice(0, 80) || 'Digital Vault',
         notes: [form.notes.trim(), form.otherDetails.trim()].filter(Boolean).join(' • '),
         file_url: uploaded.fileUrl || undefined,
         file_name: uploaded.fileName,

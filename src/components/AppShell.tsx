@@ -18,7 +18,6 @@ import {
 import { useVault } from '../context/VaultContext';
 import { AnimatedThemeToggler } from './magicui/AnimatedThemeToggler';
 import { PixelBackground } from './PixelBackground';
-import VoicePill from './reactbits/VoicePill';
 import { ShareModal } from './ShareModal';
 
 export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -31,10 +30,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
     toast,
     isDemoMode,
     leaveVault,
-    setSearchQuery,
-    showToast,
   } = useVault();
-  const [footerSearch, setFooterSearch] = useState('');
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
@@ -281,15 +277,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               </div>
             </div>
 
-            {/* Right Actions: Share Link (desktop only) + Theme Toggler */}
-            <button
-              type="button"
-              onClick={() => setShareModalOpen(true)}
-              className="hidden lg:inline-flex gk-btn-primary px-4 whitespace-nowrap shrink-0"
-            >
-              <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-              <span className="hidden sm:inline">{t.header.shareLink}</span>
-            </button>
+            {/* Right Actions: Theme Toggler */}
 
             <AnimatedThemeToggler />
           </div>
@@ -419,73 +407,27 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 </div>
               </div>
 
-              {/* Bottom Row: Copyright/Trust + Quick Vault Search Pill */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pt-4 border-t border-white/10">
-                <div className="lg:col-span-5 text-[11px] text-slate-400 space-y-1.5">
-                  <div>
-                    © {new Date().getFullYear()} {t.brandName} • {t.brandTagline}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-2 text-slate-300">
-                    <button
-                      type="button"
-                      onClick={() => navTo('/privacy')}
-                      className="hover:text-[#60A5FA] transition-colors cursor-pointer"
-                    >
-                      {lang === 'hi' ? 'गोपनीयता नीति' : 'Privacy Policy'}
-                    </button>
-                    <span className="text-slate-600">•</span>
-                    <button
-                      type="button"
-                      onClick={() => navTo('/terms')}
-                      className="hover:text-[#60A5FA] transition-colors cursor-pointer"
-                    >
-                      {lang === 'hi' ? 'नियम एवं शर्तें' : 'Terms & Conditions'}
-                    </button>
-                  </div>
+              {/* Bottom Row: Copyright & Legal Links */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-white/10 text-[11px] text-slate-400">
+                <div>
+                  © {new Date().getFullYear()} {t.brandName} • {t.brandTagline}
                 </div>
-
-                <div className="lg:col-span-7 space-y-2">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                    {lang === 'hi' ? 'त्वरित रिकॉर्ड खोज' : 'Quick Vault Search'}
-                  </div>
-                  <form
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      setSearchQuery(footerSearch);
-                      navTo('/records');
-                    }}
-                    className="flex items-center rounded-full border border-white/25 bg-white/5 pl-4 pr-1.5 py-1.5 gap-2 focus-within:border-[#60A5FA]"
+                <div className="flex flex-wrap items-center gap-2 text-slate-300">
+                  <button
+                    type="button"
+                    onClick={() => navTo('/privacy')}
+                    className="hover:text-[#60A5FA] transition-colors cursor-pointer"
                   >
-                    <input
-                      type="search"
-                      aria-label={t.header.searchPlaceholder}
-                      value={footerSearch}
-                      onChange={(e) => setFooterSearch(e.target.value)}
-                      placeholder={t.header.searchPlaceholder}
-                      className="flex-1 min-w-0 bg-transparent text-xs text-white placeholder:text-slate-400 focus:outline-none"
-                    />
-                    <VoicePill
-                      lang={lang}
-                      onTranscript={(text) => {
-                        setFooterSearch(text);
-                        setSearchQuery(text);
-                        navTo('/records');
-                      }}
-                      onUnsupported={() =>
-                        showToast(
-                          lang === 'hi'
-                            ? 'इस ब्राउज़र में वॉइस खोज उपलब्ध नहीं है'
-                            : 'Voice search is not supported in this browser'
-                        )
-                      }
-                    />
-                    <button
-                      type="submit"
-                      className="min-h-[34px] px-4 rounded-full bg-white text-[#0F172A] hover:bg-blue-50 dark:bg-[#2A2736] dark:hover:bg-[#333042] dark:text-[#F4F3F8] dark:border dark:border-[#3D394C] text-[11px] font-heading font-bold uppercase tracking-wider transition-colors cursor-pointer shrink-0"
-                    >
-                      {lang === 'hi' ? 'खोजें' : 'Search Vault'}
-                    </button>
-                  </form>
+                    {lang === 'hi' ? 'गोपनीयता नीति' : 'Privacy Policy'}
+                  </button>
+                  <span className="text-slate-600">•</span>
+                  <button
+                    type="button"
+                    onClick={() => navTo('/terms')}
+                    className="hover:text-[#60A5FA] transition-colors cursor-pointer"
+                  >
+                    {lang === 'hi' ? 'नियम एवं शर्तें' : 'Terms & Conditions'}
+                  </button>
                 </div>
               </div>
             </div>
@@ -495,7 +437,13 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
 
       {/* Mobile Slide-Down Navigation Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-x-0 top-[68px] z-30 px-4">
+        <>
+          <div
+            className="lg:hidden fixed inset-0 z-20 bg-slate-900/20 backdrop-blur-[1px]"
+            aria-hidden="true"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <div className="lg:hidden fixed inset-x-0 top-[68px] z-30 px-4">
           <nav
             aria-label="Mobile Navigation"
             className="rounded-2xl bg-white dark:bg-[#121118] border border-[#E2E8F0] dark:border-[#22202B] shadow-2xl p-2.5 space-y-1"
@@ -534,7 +482,8 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               <span>{t.header.switchVault}</span>
             </button>
           </nav>
-        </div>
+          </div>
+        </>
       )}
 
       {/* Share Modal */}

@@ -15,6 +15,7 @@ import { RecordCard } from '../components/RecordCard';
 import VoicePill from '../components/reactbits/VoicePill';
 import { useVault } from '../context/VaultContext';
 import { isDailyExpenseRecord } from '../lib/expenseUtils';
+import { getActiveMemberCount } from '../lib/supabase';
 
 type FilterTab = 'all' | 'warranties' | 'bills' | 'insurance' | 'property' | 'urgent';
 type SortOption = 'urgency' | 'date' | 'amount';
@@ -87,7 +88,7 @@ export const AllRecordsPage: React.FC = () => {
             {t.records.title}
           </h1>
           <p className="text-sm text-slate-500 dark:text-[#8F8C9E] font-medium mt-0.5">
-            {vaultRecords.length} {t.dashboard.docsCount} • {vault?.members_count || 4}{' '}
+            {vaultRecords.length} {t.dashboard.docsCount} • {getActiveMemberCount(vaultCode)}{' '}
             {t.dashboard.activeMembers}
           </p>
         </div>

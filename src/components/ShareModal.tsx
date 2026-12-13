@@ -3,6 +3,7 @@ import { Check, Copy, X } from './SolidIcons';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import { QRCodeSVG } from 'qrcode.react';
 import { useVault } from '../context/VaultContext';
+import { getActiveMemberCount } from '../lib/supabase';
 
 export const ShareModal: React.FC = () => {
   const { shareModalOpen, setShareModalOpen, vaultCode, vault, t, lang, showToast } = useVault();
@@ -84,7 +85,7 @@ export const ShareModal: React.FC = () => {
             <span className="rounded-full inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-400 text-xs font-semibold">
               <Check className="w-3.5 h-3.5 text-[#16A34A] dark:text-emerald-400" />
               <span>
-                {t.activeBadge} • {vault?.members_count || 4} {t.shareModal.membersSynced}
+                {t.activeBadge} • {getActiveMemberCount(vaultCode)} {t.shareModal.membersSynced}
               </span>
             </span>
           </div>

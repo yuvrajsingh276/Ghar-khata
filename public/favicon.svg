@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="gk-bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6" />
+      <stop offset="55%" stop-color="#2563EB" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="gk-shield" x1="20" y1="14" x2="46" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#DBEAFE" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#gk-bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#93C5FD" stroke-opacity="0.35" stroke-width="1.5" />
+  <path
+    d="M32 11L49 17.5V31.5C49 42.2 41.7 50.6 32 53.5C22.3 50.6 15 42.2 15 31.5V17.5L32 11Z"
+    fill="url(#gk-shield)"
+  />
+  <path
+    d="M23.5 31.5L32 24.5L40.5 31.5V41C40.5 41.8 39.8 42.5 39 42.5H34.5V36.5H29.5V42.5H25C24.2 42.5 23.5 41.8 23.5 41V31.5Z"
+    fill="#2563EB"
+  />
+</svg>
