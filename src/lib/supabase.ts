@@ -98,10 +98,11 @@ export async function createVault(
   recoveryWhatsapp?: string
 ): Promise<Vault> {
   const normalizedCode = normalizeVaultCode(vaultCode);
+  const cleanedPhone = recoveryWhatsapp?.trim() ? normalizePhone(recoveryWhatsapp.trim()) : '';
   const vault: Vault = {
     vault_code: normalizedCode,
     family_name: familyName?.trim() || 'Sharma Family Vault',
-    recovery_whatsapp: recoveryWhatsapp?.trim() || undefined,
+    recovery_whatsapp: cleanedPhone.length >= 6 ? cleanedPhone : undefined,
     members_count: 4,
     created_at: new Date().toISOString(),
   };
@@ -110,12 +111,11 @@ export async function createVault(
   const seedActivities: ActivityLog[] = [];
 
   if (supabase) {
-    try {
-      await supabase.from('vaults').upsert(vault, {
-        onConflict: 'vault_code',
-      });
-    } catch {
-      // Fallback to localStorage below
+    const { error } = await supabase.from('vaults').upsert(vault, {
+      onConflict: 'vault_code',
+    });
+    if (error) {
+      throw new Error(error.message);
     }
   }
 
@@ -164,20 +164,25 @@ export async function lookupVaultByWhatsapp(phone: string): Promise<Vault | null
   if (target.length < 6) return null;
 
   if (supabase) {
-    try {
-      const { data, error } = await supabase
-        .from('vaults')
-        .select('*')
-        .not('recovery_whatsapp', 'is', null);
-      if (!error && data) {
-        const match = (data as Vault[]).find(
-          (v) => v.recovery_whatsapp && normalizePhone(v.recovery_whatsapp) === target
-        );
-        if (match) return match;
-      }
-    } catch {
-      // fallback
+    const { data, error } = await supabase
+      .from('vaults')
+      .select('vault_code, family_name, recovery_whatsapp')
+      .eq('recovery_whatsapp', target)
+      .maybeSingle();
+
+    if (error) {
+      throw new Error(error.message);
     }
+    if (data) {
+      return {
+        vault_code: data.vault_code,
+        family_name: data.family_name,
+        recovery_whatsapp: data.recovery_whatsapp,
+        members_count: 4,
+        created_at: '',
+      };
+    }
+    return null;
   }
 
   const localVaults = readLocalVaults();
@@ -217,10 +222,9 @@ export async function addRecord(record: HouseholdRecord): Promise<HouseholdRecor
   const recWithCode = { ...record, vault_code: normalizedCode };
 
   if (supabase) {
-    try {
-      await supabase.from('records').insert(recWithCode);
-    } catch {
-      // fallback
+    const { error } = await supabase.from('records').insert(recWithCode);
+    if (error) {
+      throw new Error(error.message);
     }
   }
 
@@ -238,14 +242,13 @@ export async function updateRecord(
   const patched = { ...updates, updated_at: new Date().toISOString() };
 
   if (supabase) {
-    try {
-      await supabase
-        .from('records')
-        .update(patched)
-        .eq('id', id)
-        .eq('vault_code', normalizedCode);
-    } catch {
-      // fallback
+    const { error } = await supabase
+      .from('records')
+      .update(patched)
+      .eq('id', id)
+      .eq('vault_code', normalizedCode);
+    if (error) {
+      throw new Error(error.message);
     }
   }
 
@@ -266,14 +269,13 @@ export async function deleteRecord(id: string, vaultCode: string): Promise<void>
   const normalizedCode = normalizeVaultCode(vaultCode);
 
   if (supabase) {
-    try {
-      await supabase
-        .from('records')
-        .delete()
-        .eq('id', id)
-        .eq('vault_code', normalizedCode);
-    } catch {
-      // fallback
+    const { error } = await supabase
+      .from('records')
+      .delete()
+      .eq('id', id)
+      .eq('vault_code', normalizedCode);
+    if (error) {
+      throw new Error(error.message);
     }
   }
 
@@ -315,10 +317,9 @@ export async function addActivity(log: ActivityLog): Promise<void> {
   const entry = { ...log, vault_code: normalizedCode };
 
   if (supabase) {
-    try {
-      await supabase.from('activity_logs').insert(entry);
-    } catch {
-      // fallback
+    const { error } = await supabase.from('activity_logs').insert(entry);
+    if (error) {
+      throw new Error(error.message);
     }
   }
 

@@ -62,6 +62,14 @@ export const OnboardingPage: React.FC = () => {
     try {
       const vault = await createNewVault(previewCode, familyName, recoveryWhatsapp);
       setCreatedVaultCode(vault.vault_code);
+    } catch (err) {
+      console.error('Failed to create vault:', err);
+      const errMsg = err instanceof Error ? err.message : 'Please try again.';
+      showToast(
+        lang === 'hi'
+          ? `वॉल्ट बनाने में त्रुटि: ${errMsg}`
+          : `Could not create vault: ${errMsg}`
+      );
     } finally {
       setCreating(false);
     }
@@ -87,6 +95,13 @@ export const OnboardingPage: React.FC = () => {
           lang === 'hi' ? 'यह वॉल्ट कोड नहीं मिला।' : 'Vault not found. Check the code and try again.'
         );
       }
+    } catch (err) {
+      console.error('Failed to open vault:', err);
+      setJoinError(
+        lang === 'hi'
+          ? 'वॉल्ट खोलने में समस्या आई। कृपया पुनः प्रयास करें।'
+          : 'Unable to open vault right now. Please try again.'
+      );
     } finally {
       setJoining(false);
     }
@@ -106,11 +121,20 @@ export const OnboardingPage: React.FC = () => {
     e.preventDefault();
     setLookupError('');
     setLookupResult(null);
-    const found = await lookupVaultByWhatsapp(lookupPhone);
-    if (found) {
-      setLookupResult(found.vault_code);
-    } else {
-      setLookupError(t.onboarding.forgotNotFound);
+    try {
+      const found = await lookupVaultByWhatsapp(lookupPhone);
+      if (found) {
+        setLookupResult(found.vault_code);
+      } else {
+        setLookupError(t.onboarding.forgotNotFound);
+      }
+    } catch (err) {
+      console.error('WhatsApp lookup failed:', err);
+      setLookupError(
+        lang === 'hi'
+          ? 'वॉल्ट खोजने में समस्या आई। कृपया पुनः प्रयास करें।'
+          : 'Unable to look up vault right now. Please try again.'
+      );
     }
   };
 

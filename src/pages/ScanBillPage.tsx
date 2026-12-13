@@ -150,6 +150,14 @@ export const ScanBillPage: React.FC = () => {
           ? `'${file.name}' से AI विवरण सफलतापूर्वक निकाला गया!`
           : `Extracted details from '${file.name}' (${extracted.confidence}% confidence)`
       );
+    } catch (err) {
+      console.error('AI extraction error:', err);
+      setExtractProgress(0);
+      showToast(
+        lang === 'hi'
+          ? 'AI से विवरण नहीं निकल सका — कृपया नीचे विवरण मैन्युअल रूप से दर्ज करें।'
+          : 'AI extraction failed — please enter the bill details manually.'
+      );
     } finally {
       window.clearInterval(progressTimer);
       setExtracting(false);
@@ -232,6 +240,14 @@ export const ScanBillPage: React.FC = () => {
         isExpense
           ? `/expenses?vault=${encodeURIComponent(vaultCode)}`
           : `/?vault=${encodeURIComponent(vaultCode)}`
+      );
+    } catch (err) {
+      console.error('Failed to save record:', err);
+      const errMsg = err instanceof Error ? err.message : 'Please try again.';
+      showToast(
+        lang === 'hi'
+          ? `रिकॉर्ड सहेजने में त्रुटि: ${errMsg}`
+          : `Could not save record: ${errMsg}`
       );
     } finally {
       setSaving(false);
