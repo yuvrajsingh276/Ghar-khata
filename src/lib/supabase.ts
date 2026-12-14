@@ -266,7 +266,15 @@ export async function addRecord(record: HouseholdRecord): Promise<HouseholdRecor
   if (supabase) {
     const { error } = await supabase.from('records').insert(recWithCode);
     if (error) {
-      throw new Error(error.message);
+      if (error.message.includes("'items'") && 'items' in recWithCode) {
+        const { items: _omit, ...withoutItems } = recWithCode;
+        const retry = await supabase.from('records').insert(withoutItems);
+        if (retry.error) {
+          throw new Error(retry.error.message);
+        }
+      } else {
+        throw new Error(error.message);
+      }
     }
   }
 
